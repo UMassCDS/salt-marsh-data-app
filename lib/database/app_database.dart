@@ -15,7 +15,7 @@ import 'seeds/template_seeds.dart';
 /// Main database class for MassMarsh app
 class AppDatabase {
   static const String _dbName = 'mass_marsh.db';
-  static const int _dbVersion = 15;
+  static const int _dbVersion = 16;
 
   static final AppDatabase _instance = AppDatabase._internal();
 
@@ -305,6 +305,11 @@ class AppDatabase {
     if (oldVersion < 15) {
       await _addColumnIfMissing(db, 'vegetation_records', 'quadrat_width_m', 'REAL');
       await _addColumnIfMissing(db, 'vegetation_records', 'quadrat_length_m', 'REAL');
+    }
+    if (oldVersion < 16) {
+      await _addColumnIfMissing(db, 'vegetation_records', 'not_applicable_fields', 'TEXT');
+      // Older versions saved a blank distance as 0 and offered no way to enter a real 0
+      await db.execute('UPDATE vegetation_records SET distance_along_transect_m = NULL WHERE distance_along_transect_m = 0');
     }
   }
 

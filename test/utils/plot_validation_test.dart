@@ -34,7 +34,7 @@ void main() {
     });
 
     test('blank fields, no GPS, no species are all listed', () {
-      final plot = PlotData(transectId: '', plotNumber: 1, habitatType: '', distanceAlongTransect: 0, latitude: 0, longitude: 0, species: []);
+      final plot = PlotData(transectId: '', plotNumber: 1, habitatType: '', distanceAlongTransect: null, latitude: 0, longitude: 0, species: []);
       expect(missingPlotFields(plot, protocol()), [
         'Transect ID',
         'Habitat type',

@@ -8,7 +8,7 @@ PlotData emptyPlot(int number) => PlotData(
       plotNumber: number,
       plotId: 'T1_0$number',
       habitatType: '',
-      distanceAlongTransect: 0,
+      distanceAlongTransect: null,
       latitude: 0,
       longitude: 0,
       species: [],

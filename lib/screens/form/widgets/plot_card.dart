@@ -1,5 +1,6 @@
 import '../../../constants/species_constants.dart';
 import 'package:flutter/material.dart';
+import '../../../models/field_outing/not_applicable.dart';
 import '../../../models/field_outing/plot_data.dart';
 import '../../../services/protocol_service.dart';
 import '../../../services/species_service.dart';
@@ -100,6 +101,7 @@ class PlotCard extends StatelessWidget {
   final VoidCallback onCollapse;
   final VoidCallback onDelete;
   final void Function(String field, String value) onFieldChanged;
+  final void Function(String field, bool notApplicable) onNotApplicableChanged;
   final VoidCallback onGetGpsLocation;
   final VoidCallback onStopGps;
   final ValueChanged<String> onRtkChanged;
@@ -128,6 +130,7 @@ class PlotCard extends StatelessWidget {
     required this.onCollapse,
     required this.onDelete,
     required this.onFieldChanged,
+    required this.onNotApplicableChanged,
     required this.onGetGpsLocation,
     required this.onStopGps,
     required this.onRtkChanged,
@@ -206,6 +209,8 @@ class PlotCard extends StatelessWidget {
                 label: 'Transect ID',
                 icon: Icons.timeline,
                 onChanged: onFieldChanged,
+                notApplicable: plot.notApplicable.contains(naTransect),
+                onNotApplicableChanged: (on) => onNotApplicableChanged(naTransect, on),
               ),
             PlotTextField(
               field: 'plotId',
@@ -231,11 +236,13 @@ class PlotCard extends StatelessWidget {
               PlotTextField(
                 field: 'distanceAlongTransect',
                 isOptional: relaxed,
-                currentValue: plot.distanceAlongTransect == 0 ? '' : plot.distanceAlongTransect.toString(),
+                currentValue: plot.distanceAlongTransect?.toString() ?? '',
                 label: 'Distance Along Transect (m)',
                 icon: Icons.straighten,
                 isNumber: true,
                 onChanged: onFieldChanged,
+                notApplicable: plot.notApplicable.contains(naDistance),
+                onNotApplicableChanged: (on) => onNotApplicableChanged(naDistance, on),
               ),
             PlotTextField(
               field: 'latitude',
@@ -341,6 +348,8 @@ class PlotCard extends StatelessWidget {
                 allowNegative: false,
                 wholeNumber: true,
                 onChanged: onFieldChanged,
+                notApplicable: plot.notApplicable.contains(naCanopyHeight),
+                onNotApplicableChanged: (on) => onNotApplicableChanged(naCanopyHeight, on),
               ),
             if (!(activeProtocol?.isFieldHidden('thatch_height_m') ?? false))
               PlotTextField(
@@ -353,6 +362,8 @@ class PlotCard extends StatelessWidget {
                 allowNegative: false,
                 wholeNumber: true,
                 onChanged: onFieldChanged,
+                notApplicable: plot.notApplicable.contains(naThatchHeight),
+                onNotApplicableChanged: (on) => onNotApplicableChanged(naThatchHeight, on),
               ),
             if (!(activeProtocol?.isFieldHidden('elevation_navd88_m') ?? false))
               PlotTextField(

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import '../../../models/field_outing/not_applicable.dart';
 import '../../../utils/photo_viewer.dart';
 
 class RecordCard extends StatelessWidget {
@@ -30,6 +31,7 @@ class RecordCard extends StatelessWidget {
     'photo_local_path',
     'photo_upload_error',
     'photo_upload_attempts',
+    'not_applicable_fields',
   };
 
   @override
@@ -149,7 +151,7 @@ class RecordCard extends StatelessWidget {
             const SizedBox(height: 8),
 
             // Field rows
-            ...record.entries
+            ...{...record, for (final field in decodeNotApplicable(record['not_applicable_fields'])) field: 'N/A'}.entries
                 .where((e) => !_skip.contains(e.key) && e.value != null)
                 .map((e) {
               String displayValue;

@@ -18,6 +18,8 @@ class PlotTextField extends StatelessWidget {
   final List<String>? dropdownOptions;
   final TextEditingController? controller;
   final void Function(String field, String value) onChanged;
+  final bool notApplicable;
+  final ValueChanged<bool>? onNotApplicableChanged;
 
   const PlotTextField({
     super.key,
@@ -34,6 +36,8 @@ class PlotTextField extends StatelessWidget {
     this.maxLines = 1,
     this.dropdownOptions,
     this.controller,
+    this.notApplicable = false,
+    this.onNotApplicableChanged,
   });
 
   @override
@@ -67,39 +71,77 @@ class PlotTextField extends StatelessWidget {
       );
     }
 
+    final input = notApplicable
+        ? TextFormField(
+            key: ValueKey('$field-not-applicable'),
+            initialValue: 'N/A',
+            enabled: false,
+            decoration: InputDecoration(
+              labelText: label,
+              border: const OutlineInputBorder(),
+              prefixIcon: Icon(icon),
+            ),
+          )
+        : _valueField();
+    final toggle = onNotApplicableChanged;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: TextFormField(
-        controller: controller,
-        initialValue: controller != null ? null : currentValue,
-        decoration: InputDecoration(
-          labelText: label,
-          border: const OutlineInputBorder(),
-          prefixIcon: Icon(icon),
-        ),
-        keyboardType: isNumber
-            ? TextInputType.numberWithOptions(decimal: !wholeNumber, signed: allowNegative)
-            : TextInputType.text,
-        inputFormatters: wholeNumber
-            ? [FilteringTextInputFormatter.digitsOnly]
-            : isNumber && !allowNegative
-                ? [FilteringTextInputFormatter.deny(RegExp(r'-'))]
-                : null,
-        maxLines: maxLines,
-        onChanged: (value) => onChanged(field, value),
-        validator: (value) {
-          if (!isOptional && (value == null || value.isEmpty)) {
-            return 'This field is required';
-          }
-          if (!allowNegative && value != null) {
-            final parsed = double.tryParse(value);
-            if (parsed != null && parsed < 0) {
-              return 'Cannot be negative';
-            }
-          }
-          return null;
-        },
+      child: toggle == null
+          ? input
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: input),
+                const SizedBox(width: 8),
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Tooltip(
+                    message: notApplicable ? '$label: enter a value instead' : '$label: not applicable',
+                    child: FilterChip(
+                      label: const Text('N/A'),
+                      selected: notApplicable,
+                      materialTapTargetSize: MaterialTapTargetSize.padded,
+                      onSelected: toggle,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+    );
+  }
+
+  Widget _valueField() {
+    return TextFormField(
+      key: ValueKey('$field-value'),
+      controller: controller,
+      initialValue: controller != null ? null : currentValue,
+      decoration: InputDecoration(
+        labelText: label,
+        border: const OutlineInputBorder(),
+        prefixIcon: Icon(icon),
       ),
+      keyboardType: isNumber
+          ? TextInputType.numberWithOptions(decimal: !wholeNumber, signed: allowNegative)
+          : TextInputType.text,
+      inputFormatters: wholeNumber
+          ? [FilteringTextInputFormatter.digitsOnly]
+          : isNumber && !allowNegative
+              ? [FilteringTextInputFormatter.deny(RegExp(r'-'))]
+              : null,
+      maxLines: maxLines,
+      onChanged: (value) => onChanged(field, value),
+      validator: (value) {
+        if (!isOptional && (value == null || value.isEmpty)) {
+          return 'This field is required';
+        }
+        if (!allowNegative && value != null) {
+          final parsed = double.tryParse(value);
+          if (parsed != null && parsed < 0) {
+            return 'Cannot be negative';
+          }
+        }
+        return null;
+      },
     );
   }
 }

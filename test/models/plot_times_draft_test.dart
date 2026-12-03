@@ -10,7 +10,7 @@ void main() {
       transectId: 'T1',
       plotNumber: 1,
       habitatType: '',
-      distanceAlongTransect: 0,
+      distanceAlongTransect: null,
       latitude: 0,
       longitude: 0,
       canopyHeightCm: 40,
@@ -19,7 +19,7 @@ void main() {
       plotEndTime: end,
     );
     final unstarted = PlotData(
-      transectId: 'T1', plotNumber: 2, habitatType: '', distanceAlongTransect: 0,
+      transectId: 'T1', plotNumber: 2, habitatType: '', distanceAlongTransect: null,
       latitude: 0, longitude: 0, species: [],
     );
 
@@ -35,7 +35,7 @@ void main() {
 
   test('heights are saved as whole centimetres and blank stays blank, not zero', () {
     PlotData plot({int? canopy, int? thatch}) => PlotData(
-          transectId: 'T1', plotNumber: 1, habitatType: '', distanceAlongTransect: 0,
+          transectId: 'T1', plotNumber: 1, habitatType: '', distanceAlongTransect: null,
           latitude: 0, longitude: 0, species: [], canopyHeightCm: canopy, thatchHeightCm: thatch,
         );
     final rows = DraftSnapshot(

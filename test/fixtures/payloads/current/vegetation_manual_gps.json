@@ -23,6 +23,7 @@
       "local_id": "manual-gps-plot-1",
       "location_quality": "manual",
       "longitude": -71.2,
+      "not_applicable_fields": [],
       "notes": null,
       "photo_url": null,
       "plot_end_time": null,

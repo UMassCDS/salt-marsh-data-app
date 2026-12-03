@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../../utils/plot_timing.dart';
 import 'additional_photo.dart';
+import 'not_applicable.dart';
 import 'plot_data.dart';
 
 String generatePlotId(String transectId, int plotNumber) {
@@ -123,6 +124,7 @@ class DraftSnapshot {
       'elevation_m': plot.elevation,
       'canopy_height_cm': plot.canopyHeightCm,
       'thatch_height_cm': plot.thatchHeightCm,
+      'not_applicable_fields': encodeNotApplicable(plot.notApplicable),
       'species_observations': jsonEncode(plot.species
           .map((s) => {
                 'species_code': s.speciesCode,

@@ -16,7 +16,7 @@ void main() {
   });
 
   test('a new plot lists the pinned species in that order', () {
-    final plot = PlotData(transectId: 'T1', plotNumber: 1, habitatType: '', distanceAlongTransect: 0, latitude: 0, longitude: 0);
+    final plot = PlotData(transectId: 'T1', plotNumber: 1, habitatType: '', distanceAlongTransect: null, latitude: 0, longitude: 0);
     addTearDown(plot.dispose);
 
     expect(plot.pinnedControllers.keys.toList(), sopOrder);

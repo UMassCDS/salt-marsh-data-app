@@ -128,6 +128,20 @@ final payloadScenarios = <PayloadScenario>[
     });
     return id;
   }),
+  PayloadScenario('vegetation_not_applicable', (h, photo) async {
+    final db = await h.db;
+    final id = await _outing(db, 'na-outing', {});
+    await _plot(db, id, 'na-plot-1', {
+      'transect_id': '',
+      'distance_along_transect_m': null,
+      'thatch_height_cm': null,
+      'canopy_height_cm': 30,
+      'not_applicable_fields': '["distance_along_transect_m","thatch_height_cm","transect_id"]',
+      'species_observations': _species([('BARE', 100)]),
+    });
+    await _plot(db, id, 'na-plot-2', {'plot_number': 2, 'distance_along_transect_m': 0.0, 'canopy_height_cm': 0, 'thatch_height_cm': 0});
+    return id;
+  }),
   PayloadScenario('hydrology_only', (h, photo) async {
     final db = await h.db;
     final id = await _outing(db, 'hydro-outing', {'monitoring_type': 'hydrology'});

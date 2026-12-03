@@ -19,6 +19,7 @@ import '../../services/draft_autosave.dart';
 import '../../services/session_defaults.dart';
 import '../../services/species_service.dart';
 import '../../services/protocol_service.dart';
+import '../../utils/not_applicable.dart';
 import '../../utils/capture_feedback.dart';
 import '../../services/gps_sampling.dart';
 import '../../utils/gps_fix.dart';
@@ -220,6 +221,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
         plot.lngController.text,
         plot.canopyHeightCm,
         plot.thatchHeightCm,
+        (plot.notApplicable.toList()..sort()).join('|'),
         plot.elevation,
         plot.notes,
         plot.photoPath,
@@ -363,7 +365,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
         plotNumber: 1,
         plotId: _generatePlotId('', 1),
         habitatType: '',
-        distanceAlongTransect: 0,
+        distanceAlongTransect: null,
         latitude: 0,
         longitude: 0,
         species: [],
@@ -900,6 +902,10 @@ class _FormScreenState extends ConsumerState<FormScreen>
               onCollapse: () => setState(() => _expandedPlotLocalId = null),
               onDelete: () => _deletePlot(index),
               onFieldChanged: (field, value) => _onPlotFieldChanged(index, field, value),
+              onNotApplicableChanged: (field, on) {
+                setState(() => setNotApplicable(plot, field, on));
+                _onEdited();
+              },
               onGetGpsLocation: () => _getGPSLocation(plot.localId),
               onStopGps: () => _gpsStoppers[plot.localId]?.call(),
               onRtkChanged: (v) {
@@ -1005,7 +1011,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
         case 'habitatType':
           _plots[plotIndex].habitatType = value;
         case 'distanceAlongTransect':
-          _plots[plotIndex].distanceAlongTransect = double.tryParse(value) ?? 0;
+          _plots[plotIndex].distanceAlongTransect = double.tryParse(value);
         case 'latitude':
           _plots[plotIndex].latitude = double.tryParse(value) ?? 0;
           _markLocationManual(plotIndex);
@@ -1058,7 +1064,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
         plotId: autoPlotId ?? _generatePlotId(transectId, plotNum),
         plotIdManuallySet: inheritedManualId,
         habitatType: '',
-        distanceAlongTransect: 0,
+        distanceAlongTransect: null,
         latitude: 0,
         longitude: 0,
         species: [],

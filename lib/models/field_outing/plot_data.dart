@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 import 'additional_photo.dart';
+import 'not_applicable.dart';
 
 // Mutable, unlike the persisted SpeciesObservation in vegetation_record.dart
 class PlotSpeciesEntry {
@@ -25,7 +26,7 @@ class PlotData {
   String plotId;
   bool plotIdManuallySet;
   String habitatType;
-  double distanceAlongTransect;
+  double? distanceAlongTransect;
   double latitude;
   double longitude;
   double? accuracyM;
@@ -46,6 +47,7 @@ class PlotData {
   List<AdditionalPhoto> additionalPhotos;
   double? quadratWidthM;
   double? quadratLengthM;
+  Set<String> notApplicable;
   final TextEditingController latController;
   final TextEditingController lngController;
   final TextEditingController plotIdController;
@@ -80,9 +82,11 @@ class PlotData {
     List<AdditionalPhoto>? additionalPhotos,
     this.quadratWidthM,
     this.quadratLengthM,
+    Set<String>? notApplicable,
     List<String> pinnedCodes = kDefaultPinnedSpecies,
   })  : localId = localId ?? 'veg_${const Uuid().v4()}',
         additionalPhotos = additionalPhotos ?? [],
+        notApplicable = notApplicable ?? {},
         latController = TextEditingController(text: latitude == 0 ? '' : latitude.toString()),
         lngController = TextEditingController(text: longitude == 0 ? '' : longitude.toString()),
         plotIdController = TextEditingController(text: plotId),
@@ -134,7 +138,7 @@ class PlotData {
       plotId: record['plot_id'] as String? ?? '',
       plotIdManuallySet: (record['plot_id'] as String?)?.isNotEmpty ?? false,
       habitatType: record['habitat_type'] as String? ?? '',
-      distanceAlongTransect: (record['distance_along_transect_m'] as num?)?.toDouble() ?? 0.0,
+      distanceAlongTransect: (record['distance_along_transect_m'] as num?)?.toDouble(),
       latitude: (record['latitude'] as num?)?.toDouble() ?? 0.0,
       longitude: (record['longitude'] as num?)?.toDouble() ?? 0.0,
       accuracyM: (record['accuracy_m'] as num?)?.toDouble(),
@@ -154,6 +158,7 @@ class PlotData {
       additionalPhotos: decodeAdditionalPhotos(record['additional_photos']),
       quadratWidthM: (record['quadrat_width_m'] as num?)?.toDouble(),
       quadratLengthM: (record['quadrat_length_m'] as num?)?.toDouble(),
+      notApplicable: decodeNotApplicable(record['not_applicable_fields']),
       pinnedCodes: pinnedCodes,
     );
   }
