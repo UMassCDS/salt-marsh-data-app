@@ -102,6 +102,7 @@ class PlotCard extends StatelessWidget {
   final VoidCallback onDelete;
   final void Function(String field, String value) onFieldChanged;
   final void Function(String field, bool notApplicable) onNotApplicableChanged;
+  final GlobalKey Function(String field) fieldKey;
   final VoidCallback onGetGpsLocation;
   final VoidCallback onStopGps;
   final ValueChanged<String> onRtkChanged;
@@ -131,6 +132,7 @@ class PlotCard extends StatelessWidget {
     required this.onDelete,
     required this.onFieldChanged,
     required this.onNotApplicableChanged,
+    required this.fieldKey,
     required this.onGetGpsLocation,
     required this.onStopGps,
     required this.onRtkChanged,
@@ -203,6 +205,7 @@ class PlotCard extends StatelessWidget {
             // Plot fields - conditional per protocol
             if (!(activeProtocol?.isFieldHidden('transect_id') ?? false))
               PlotTextField(
+                key: fieldKey('transectId'),
                 field: 'transectId',
                 isOptional: relaxed,
                 currentValue: plot.transectId,
@@ -223,6 +226,7 @@ class PlotCard extends StatelessWidget {
             ),
             if (!(activeProtocol?.isFieldHidden('habitat_type') ?? false))
               PlotTextField(
+                key: fieldKey('habitatType'),
                 field: 'habitatType',
                 isOptional: relaxed,
                 currentValue: plot.habitatType,
@@ -234,6 +238,7 @@ class PlotCard extends StatelessWidget {
               ),
             if (!(activeProtocol?.isFieldHidden('distance_along_transect_m') ?? false))
               PlotTextField(
+                key: fieldKey('distanceAlongTransect'),
                 field: 'distanceAlongTransect',
                 isOptional: relaxed,
                 currentValue: plot.distanceAlongTransect?.toString() ?? '',
@@ -245,6 +250,7 @@ class PlotCard extends StatelessWidget {
                 onNotApplicableChanged: (on) => onNotApplicableChanged(naDistance, on),
               ),
             PlotTextField(
+              key: fieldKey('latitude'),
               field: 'latitude',
               isOptional: relaxed,
               currentValue: '',
@@ -339,6 +345,7 @@ class PlotCard extends StatelessWidget {
 
             if (!(activeProtocol?.isFieldHidden('canopy_height_m') ?? false))
               PlotTextField(
+                key: fieldKey('canopyHeight'),
                 field: 'canopyHeight',
                 isOptional: relaxed,
                 currentValue: plot.canopyHeightCm?.toString() ?? '',
@@ -353,6 +360,7 @@ class PlotCard extends StatelessWidget {
               ),
             if (!(activeProtocol?.isFieldHidden('thatch_height_m') ?? false))
               PlotTextField(
+                key: fieldKey('thatchHeight'),
                 field: 'thatchHeight',
                 isOptional: relaxed,
                 currentValue: plot.thatchHeightCm?.toString() ?? '',
@@ -528,6 +536,7 @@ class PlotCard extends StatelessWidget {
 
             // Species observations
             SpeciesCoverInput(
+              key: fieldKey('species'),
               plot: plot,
               allSpecies: allSpecies,
               onChanged: onSpeciesChanged,

@@ -29,6 +29,12 @@ ProtocolDefinition protocol({List<String> hidden = const [], bool require100 = t
 
 void main() {
   group('missing values', () {
+    test('each missing value names the plot card field to jump to', () {
+      final plot = PlotData(transectId: '', plotNumber: 1, habitatType: '', distanceAlongTransect: null, latitude: 0, longitude: 0, species: []);
+      expect([for (final m in missingPlotFieldList(plot, protocol())) m.field],
+          ['transectId', 'habitatType', 'distanceAlongTransect', 'latitude', 'canopyHeight', 'thatchHeight', 'species']);
+    });
+
     test('a complete plot has none, and a measured 0 cm thatch counts as entered', () {
       expect(missingPlotFields(completePlot(), protocol()), isEmpty);
     });
@@ -106,31 +112,39 @@ void main() {
       expect(find.text('Ended, values missing'), findsOneWidget);
     });
 
-    testWidgets('the missing-values dialog lists them and can end anyway or keep editing', (tester) async {
-      bool? result;
+    testWidgets('the missing-values dialog lists them and can go to one, end anyway or keep editing', (tester) async {
+      EndPlotChoice? result;
+      const missing = [(field: 'canopyHeight', label: 'Canopy height'), (field: 'latitude', label: 'GPS location')];
       await pump(
         tester,
         Builder(
           builder: (context) => TextButton(
-            onPressed: () async => result = await showEndPlotMissingDialog(context, 3, ['Canopy height', 'GPS location']),
+            onPressed: () async => result = await showEndPlotMissingDialog(context, 3, missing),
             child: const Text('open'),
           ),
         ),
       );
-      await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
-      expect(find.text('Plot 3 is missing 2 values'), findsOneWidget);
-      expect(find.text('Canopy height'), findsOneWidget);
+      Future<void> open() async {
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+      }
 
+      await open();
+      expect(find.text('Plot 3 is missing 2 values'), findsOneWidget);
+      expect(tester.getSize(find.ancestor(of: find.text('GPS location'), matching: find.byType(InkWell))).height, greaterThanOrEqualTo(48));
+      await tester.tap(find.text('GPS location'));
+      await tester.pumpAndSettle();
+      expect(result, isA<GoToMissingField>().having((c) => c.field, 'field', 'latitude'));
+
+      await open();
       await tester.tap(find.text('End anyway'));
       await tester.pumpAndSettle();
-      expect(result, isTrue);
+      expect(result, isA<EndPlotAnyway>());
 
-      await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
+      await open();
       await tester.tap(find.text('Keep editing'));
       await tester.pumpAndSettle();
-      expect(result, isFalse);
+      expect(result, isNull);
     });
   });
 }

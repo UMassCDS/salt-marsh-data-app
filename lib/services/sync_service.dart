@@ -223,6 +223,7 @@ class SyncService {
       'location_quality': veg['location_quality'],
       'plot_start_time': veg['plot_start_time'],
       'plot_end_time': veg['plot_end_time'],
+      'plot_end_state': veg['plot_end_state'],
       'elevation_m': veg['elevation_m'],
       'canopy_height_cm': veg['canopy_height_cm'],
       'thatch_height_cm': veg['thatch_height_cm'],

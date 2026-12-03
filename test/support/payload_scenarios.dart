@@ -137,9 +137,16 @@ final payloadScenarios = <PayloadScenario>[
       'thatch_height_cm': null,
       'canopy_height_cm': 30,
       'not_applicable_fields': '["distance_along_transect_m","thatch_height_cm","transect_id"]',
+      'plot_end_state': 'ended_incomplete',
       'species_observations': _species([('BARE', 100)]),
     });
-    await _plot(db, id, 'na-plot-2', {'plot_number': 2, 'distance_along_transect_m': 0.0, 'canopy_height_cm': 0, 'thatch_height_cm': 0});
+    await _plot(db, id, 'na-plot-2', {
+      'plot_number': 2,
+      'distance_along_transect_m': 0.0,
+      'canopy_height_cm': 0,
+      'thatch_height_cm': 0,
+      'plot_end_state': 'ended',
+    });
     return id;
   }),
   PayloadScenario('hydrology_only', (h, photo) async {

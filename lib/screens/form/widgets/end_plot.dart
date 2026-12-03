@@ -2,8 +2,22 @@ import 'package:flutter/material.dart';
 import '../../../utils/plot_validation.dart';
 import '../../../utils/time_format.dart';
 
-Future<bool?> showEndPlotMissingDialog(BuildContext context, int plotNumber, List<String> missing) {
-  return showDialog<bool>(
+sealed class EndPlotChoice {
+  const EndPlotChoice();
+}
+
+class EndPlotAnyway extends EndPlotChoice {
+  const EndPlotAnyway();
+}
+
+class GoToMissingField extends EndPlotChoice {
+  const GoToMissingField(this.field);
+  final String field;
+}
+
+// Null means keep editing without jumping anywhere
+Future<EndPlotChoice?> showEndPlotMissingDialog(BuildContext context, int plotNumber, List<MissingField> missing) {
+  return showDialog<EndPlotChoice>(
     context: context,
     builder: (ctx) => AlertDialog(
       icon: Icon(Icons.warning_amber_rounded, color: Theme.of(ctx).colorScheme.error, size: 32),
@@ -13,19 +27,25 @@ Future<bool?> showEndPlotMissingDialog(BuildContext context, int plotNumber, Lis
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (final item in missing)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                children: [
-                  Icon(Icons.close, size: 20, color: Theme.of(ctx).colorScheme.error),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text(item, style: Theme.of(ctx).textTheme.bodyLarge)),
-                ],
+            InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () => Navigator.of(ctx).pop(GoToMissingField(item.field)),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Row(
+                  children: [
+                    Icon(Icons.close, size: 20, color: Theme.of(ctx).colorScheme.error),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(item.label, style: Theme.of(ctx).textTheme.bodyLarge)),
+                    Text('Go to', style: Theme.of(ctx).textTheme.labelLarge?.copyWith(color: Theme.of(ctx).colorScheme.primary)),
+                    Icon(Icons.chevron_right, color: Theme.of(ctx).colorScheme.primary),
+                  ],
+                ),
               ),
             ),
           const SizedBox(height: 8),
           Text(
-            'You can still end the plot. It will be marked as incomplete and the session can still be submitted.',
+            'Tap a value to go to it, or end the plot anyway. It will be marked as incomplete and the session can still be submitted.',
             style: Theme.of(ctx).textTheme.bodySmall,
           ),
         ],
@@ -33,12 +53,12 @@ Future<bool?> showEndPlotMissingDialog(BuildContext context, int plotNumber, Lis
       actions: [
         TextButton(
           style: TextButton.styleFrom(minimumSize: const Size(64, 48)),
-          onPressed: () => Navigator.of(ctx).pop(false),
+          onPressed: () => Navigator.of(ctx).pop(),
           child: const Text('Keep editing'),
         ),
         FilledButton(
           style: FilledButton.styleFrom(minimumSize: const Size(64, 48)),
-          onPressed: () => Navigator.of(ctx).pop(true),
+          onPressed: () => Navigator.of(ctx).pop(const EndPlotAnyway()),
           child: const Text('End anyway'),
         ),
       ],

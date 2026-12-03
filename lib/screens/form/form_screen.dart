@@ -19,6 +19,7 @@ import '../../services/draft_autosave.dart';
 import '../../services/session_defaults.dart';
 import '../../services/species_service.dart';
 import '../../services/protocol_service.dart';
+import '../../utils/jump_to_field.dart';
 import '../../utils/not_applicable.dart';
 import '../../utils/capture_feedback.dart';
 import '../../services/gps_sampling.dart';
@@ -120,6 +121,9 @@ class _FormScreenState extends ConsumerState<FormScreen>
   // without silently re-expanding whatever happens to be last
   String? _expandedPlotLocalId;
   final Map<String, GlobalKey> _plotCardKeys = {};
+  final Map<String, GlobalKey> _fieldKeys = {};
+
+  GlobalKey _fieldKey(String plotLocalId, String field) => _fieldKeys.putIfAbsent('$plotLocalId:$field', GlobalKey.new);
 
   GlobalKey _keyFor(PlotData plot) =>
       _plotCardKeys.putIfAbsent(plot.localId, GlobalKey.new);
@@ -902,6 +906,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
               onCollapse: () => setState(() => _expandedPlotLocalId = null),
               onDelete: () => _deletePlot(index),
               onFieldChanged: (field, value) => _onPlotFieldChanged(index, field, value),
+              fieldKey: (field) => _fieldKey(plot.localId, field),
               onNotApplicableChanged: (field, on) {
                 setState(() => setNotApplicable(plot, field, on));
                 _onEdited();
@@ -957,10 +962,19 @@ class _FormScreenState extends ConsumerState<FormScreen>
   }
 
   Future<void> _endPlot(PlotData plot) async {
-    final missing = missingPlotFields(plot, _activeProtocol);
+    final missing = missingPlotFieldList(plot, _activeProtocol);
     if (missing.isNotEmpty) {
-      final endAnyway = await showEndPlotMissingDialog(context, plot.plotNumber, missing);
-      if (endAnyway != true || !mounted) return;
+      final choice = await showEndPlotMissingDialog(context, plot.plotNumber, missing);
+      if (!mounted) return;
+      switch (choice) {
+        case GoToMissingField(:final field):
+          await jumpToField(_fieldKey(plot.localId, field).currentContext);
+          return;
+        case EndPlotAnyway():
+          break;
+        case null:
+          return;
+      }
     }
     setState(() {
       endPlot(plot, DateTime.now(), complete: missing.isEmpty);
@@ -979,6 +993,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
     setState(() {
       final removed = _plots.removeAt(index);
       _plotCardKeys.remove(removed.localId);
+      _fieldKeys.removeWhere((key, _) => key.startsWith('${removed.localId}:'));
       if (_expandedPlotLocalId == removed.localId) {
         _expandedPlotLocalId = _plots.isEmpty ? null : _plots.last.localId;
       }
