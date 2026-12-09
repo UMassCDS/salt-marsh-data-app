@@ -1,0 +1,85 @@
+{
+  "elevation_records": [],
+  "end_time": "2026-07-01T11:30:00",
+  "hydrology_records": [],
+  "latitude": null,
+  "local_id": "na-outing",
+  "longitude": null,
+  "monitoring_type": "vegetation",
+  "org_id": 1,
+  "other_members": null,
+  "protocol_code": "MassMarshVeg",
+  "site_name": "Plum Island",
+  "start_time": "2026-07-01T09:00:00",
+  "submission_time": "2026-07-01T11:45:00",
+  "vegetation_records": [
+    {
+      "accuracy_m": null,
+      "canopy_height_cm": 30,
+      "distance_along_transect_m": null,
+      "elevation_m": null,
+      "habitat_type": null,
+      "latitude": 42.1,
+      "local_id": "na-plot-1",
+      "location_quality": null,
+      "longitude": -71.2,
+      "not_applicable_fields": [
+        "distance_along_transect_m",
+        "thatch_height_cm",
+        "transect_id"
+      ],
+      "notes": null,
+      "photo_url": null,
+      "plot_end_state": "ended_incomplete",
+      "plot_end_time": null,
+      "plot_id": null,
+      "plot_number": 1,
+      "plot_start_time": null,
+      "protocol_code": "MassMarshVeg",
+      "quadrat_length_m": null,
+      "quadrat_width_m": null,
+      "rtk_point_number": null,
+      "species_observations": [
+        {
+          "percentage_cover": 100,
+          "species_code": "BARE"
+        }
+      ],
+      "subclass": null,
+      "thatch_height_cm": null,
+      "transect_id": ""
+    },
+    {
+      "accuracy_m": null,
+      "canopy_height_cm": 0,
+      "distance_along_transect_m": 0.0,
+      "elevation_m": null,
+      "habitat_type": null,
+      "latitude": 42.1,
+      "local_id": "na-plot-2",
+      "location_quality": null,
+      "longitude": -71.2,
+      "not_applicable_fields": [],
+      "notes": null,
+      "photo_url": null,
+      "plot_end_state": "ended",
+      "plot_end_time": null,
+      "plot_id": null,
+      "plot_number": 2,
+      "plot_start_time": null,
+      "protocol_code": "MassMarshVeg",
+      "quadrat_length_m": null,
+      "quadrat_width_m": null,
+      "rtk_point_number": null,
+      "species_observations": [
+        {
+          "percentage_cover": 60,
+          "species_code": "SPAL"
+        }
+      ],
+      "subclass": null,
+      "thatch_height_cm": 0,
+      "transect_id": "T1"
+    }
+  ]
+}

@@ -7,7 +7,8 @@ bool plotHasEnteredData(PlotData plot) =>
     plot.thatchHeightCm != null ||
     plot.latitude != 0 ||
     plot.longitude != 0 ||
-    plot.distanceAlongTransect != 0 ||
+    plot.distanceAlongTransect != null ||
+    plot.notApplicable.isNotEmpty ||
     plot.habitatType.isNotEmpty ||
     (plot.notes?.isNotEmpty ?? false) ||
     plot.photoPath != null ||

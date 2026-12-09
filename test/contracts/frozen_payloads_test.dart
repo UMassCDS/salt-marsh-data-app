@@ -18,8 +18,9 @@ void main() {
   for (final dir in frozen) {
     final version = dir.uri.pathSegments.reversed.skip(1).first;
 
-    test('$version covers every scenario and each file is a valid upload body', () {
-      expect(_names(dir), currentNames);
+    // Scenarios for features added after this release are absent, since that app never sent them
+    test('$version payloads each have a current scenario and are valid upload bodies', () {
+      expect(currentNames, containsAll(_names(dir)));
       for (final file in dir.listSync().whereType<File>().where((f) => f.path.endsWith('.json'))) {
         final body = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
         expect(body, containsPair('org_id', isA<int>()), reason: file.path);

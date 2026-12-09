@@ -5,8 +5,8 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import '../support/known_gap.dart';
 import '../support/sync_harness.dart' show useInMemorySqlite;
 
-const currentVersion = 15;
-const oldVersions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+const currentVersion = 16;
+const oldVersions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 
 // Only v7 and later ever shipped in a tagged release; v1 and v2 fixtures are reconstructed from the migrations
 const knownGaps = <String, Map<int, String>>{
@@ -289,6 +289,33 @@ void main() {
       final rows = await (await upgraded.database).query('vegetation_records', orderBy: 'id');
 
       expect([for (final r in rows) (r['canopy_height_cm'], r['thatch_height_cm'])], [(73, 7), (0, null), (null, 8), (99900, 1)]);
+    });
+  });
+
+  group('a blank distance saved as 0 before N/A existed', () {
+    test('becomes empty, while real distances stay and nothing is marked N/A', () async {
+      final path = newPath('distance');
+      final old = await createOldDatabase(path, 15);
+      for (final (id, distance) in [(1, 0.0), (2, 12.5), (3, null)]) {
+        await insertRow(old, 'vegetation_records', {
+          'id': id,
+          'local_id': 'veg-$id',
+          'outing_id': 1,
+          'plot_number': id,
+          'latitude': 0,
+          'longitude': 0,
+          'species_observations': '[]',
+          'distance_along_transect_m': distance,
+        });
+      }
+      await old.close();
+
+      final upgraded = await upgrade(path);
+      addTearDown(upgraded.close);
+      final rows = await (await upgraded.database).query('vegetation_records', orderBy: 'id');
+
+      expect([for (final r in rows) r['distance_along_transect_m']], [null, 12.5, null]);
+      expect(rows.map((r) => r['not_applicable_fields']), everyElement(isNull));
     });
   });
 

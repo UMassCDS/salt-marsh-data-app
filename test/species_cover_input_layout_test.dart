@@ -37,7 +37,7 @@ void main() {
         transectId: 'T1',
         plotNumber: 1,
         habitatType: 'Low Marsh',
-        distanceAlongTransect: 0,
+        distanceAlongTransect: null,
         latitude: 0,
         longitude: 0,
         species: [
@@ -100,7 +100,7 @@ void main() {
         transectId: 'T1',
         plotNumber: 1,
         habitatType: 'Low Marsh',
-        distanceAlongTransect: 0,
+        distanceAlongTransect: null,
         latitude: 0,
         longitude: 0,
         species: [

@@ -19,6 +19,8 @@ import '../../services/draft_autosave.dart';
 import '../../services/session_defaults.dart';
 import '../../services/species_service.dart';
 import '../../services/protocol_service.dart';
+import '../../utils/jump_to_field.dart';
+import '../../utils/not_applicable.dart';
 import '../../utils/capture_feedback.dart';
 import '../../services/gps_sampling.dart';
 import '../../utils/gps_fix.dart';
@@ -119,6 +121,9 @@ class _FormScreenState extends ConsumerState<FormScreen>
   // without silently re-expanding whatever happens to be last
   String? _expandedPlotLocalId;
   final Map<String, GlobalKey> _plotCardKeys = {};
+  final Map<String, GlobalKey> _fieldKeys = {};
+
+  GlobalKey _fieldKey(String plotLocalId, String field) => _fieldKeys.putIfAbsent('$plotLocalId:$field', GlobalKey.new);
 
   GlobalKey _keyFor(PlotData plot) =>
       _plotCardKeys.putIfAbsent(plot.localId, GlobalKey.new);
@@ -220,6 +225,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
         plot.lngController.text,
         plot.canopyHeightCm,
         plot.thatchHeightCm,
+        (plot.notApplicable.toList()..sort()).join('|'),
         plot.elevation,
         plot.notes,
         plot.photoPath,
@@ -363,7 +369,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
         plotNumber: 1,
         plotId: _generatePlotId('', 1),
         habitatType: '',
-        distanceAlongTransect: 0,
+        distanceAlongTransect: null,
         latitude: 0,
         longitude: 0,
         species: [],
@@ -900,6 +906,11 @@ class _FormScreenState extends ConsumerState<FormScreen>
               onCollapse: () => setState(() => _expandedPlotLocalId = null),
               onDelete: () => _deletePlot(index),
               onFieldChanged: (field, value) => _onPlotFieldChanged(index, field, value),
+              fieldKey: (field) => _fieldKey(plot.localId, field),
+              onNotApplicableChanged: (field, on) {
+                setState(() => setNotApplicable(plot, field, on));
+                _onEdited();
+              },
               onGetGpsLocation: () => _getGPSLocation(plot.localId),
               onStopGps: () => _gpsStoppers[plot.localId]?.call(),
               onRtkChanged: (v) {
@@ -951,10 +962,19 @@ class _FormScreenState extends ConsumerState<FormScreen>
   }
 
   Future<void> _endPlot(PlotData plot) async {
-    final missing = missingPlotFields(plot, _activeProtocol);
+    final missing = missingPlotFieldList(plot, _activeProtocol);
     if (missing.isNotEmpty) {
-      final endAnyway = await showEndPlotMissingDialog(context, plot.plotNumber, missing);
-      if (endAnyway != true || !mounted) return;
+      final choice = await showEndPlotMissingDialog(context, plot.plotNumber, missing);
+      if (!mounted) return;
+      switch (choice) {
+        case GoToMissingField(:final field):
+          await jumpToField(_fieldKey(plot.localId, field).currentContext);
+          return;
+        case EndPlotAnyway():
+          break;
+        case null:
+          return;
+      }
     }
     setState(() {
       endPlot(plot, DateTime.now(), complete: missing.isEmpty);
@@ -973,6 +993,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
     setState(() {
       final removed = _plots.removeAt(index);
       _plotCardKeys.remove(removed.localId);
+      _fieldKeys.removeWhere((key, _) => key.startsWith('${removed.localId}:'));
       if (_expandedPlotLocalId == removed.localId) {
         _expandedPlotLocalId = _plots.isEmpty ? null : _plots.last.localId;
       }
@@ -1005,7 +1026,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
         case 'habitatType':
           _plots[plotIndex].habitatType = value;
         case 'distanceAlongTransect':
-          _plots[plotIndex].distanceAlongTransect = double.tryParse(value) ?? 0;
+          _plots[plotIndex].distanceAlongTransect = double.tryParse(value);
         case 'latitude':
           _plots[plotIndex].latitude = double.tryParse(value) ?? 0;
           _markLocationManual(plotIndex);
@@ -1058,7 +1079,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
         plotId: autoPlotId ?? _generatePlotId(transectId, plotNum),
         plotIdManuallySet: inheritedManualId,
         habitatType: '',
-        distanceAlongTransect: 0,
+        distanceAlongTransect: null,
         latitude: 0,
         longitude: 0,
         species: [],

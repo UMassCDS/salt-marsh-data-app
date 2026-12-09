@@ -332,14 +332,19 @@ class SpeciesCoverInputState extends State<SpeciesCoverInput> {
               .firstWhere((s) => s.speciesCode == code,
                   orElse: () => PlotSpeciesEntry(speciesCode: code, percentageCover: 0))
               .percentageCover;
-          final clearButton = currentValue > 0
-              ? IconButton(
-                  icon: const Icon(Icons.close, size: 18, color: Colors.red),
-                  padding: EdgeInsets.zero,
-                  tooltip: 'Reset to 0%',
-                  onPressed: () => _clearPinned(code),
-                )
-              : null;
+          // The slot stays when there is nothing to clear, so every % box lines up whether or not its row has a value
+          final clearButton = Visibility(
+            visible: currentValue > 0,
+            maintainSize: true,
+            maintainAnimation: true,
+            maintainState: true,
+            child: IconButton(
+              icon: const Icon(Icons.close, size: 18, color: Colors.red),
+              padding: EdgeInsets.zero,
+              tooltip: 'Reset to 0%',
+              onPressed: () => _clearPinned(code),
+            ),
+          );
           if (widget.coverIncrement == 1) {
             return Padding(
               key: _pinnedKey(code),
@@ -356,7 +361,7 @@ class SpeciesCoverInputState extends State<SpeciesCoverInput> {
                     currentValue: currentValue,
                     onChanged: (v) => _updatePinned(code, v),
                   ),
-                  ?clearButton,
+                  clearButton,
                 ],
               ),
             );
@@ -373,7 +378,7 @@ class SpeciesCoverInputState extends State<SpeciesCoverInput> {
                       child: _speciesLabel(context, code, '$code – $commonLabel', scientificName,
                           isWideScreen: isWideScreen),
                     ),
-                    ?clearButton,
+                    clearButton,
                   ],
                 ),
                 const SizedBox(height: 4),

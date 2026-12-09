@@ -137,6 +137,7 @@ class DbSchema {
       canopy_height_cm INTEGER,
       thatch_height_cm INTEGER,
       plot_end_state TEXT,
+      not_applicable_fields TEXT,
       additional_photos TEXT,
       quadrat_width_m REAL,
       quadrat_length_m REAL,

@@ -1,4 +1,5 @@
 import '../constants/species_constants.dart';
+import '../models/field_outing/not_applicable.dart';
 import '../models/field_outing/plot_data.dart';
 import '../services/protocol_service.dart';
 
@@ -9,20 +10,28 @@ int plotCoverTotal(PlotData plot) => plot.species
     .where((s) => !kCoverExcludedSpeciesCodes.contains(s.speciesCode))
     .fold<int>(0, (sum, s) => sum + s.percentageCover);
 
-// Mirrors what the form requires at submit; distance 0 counts as blank there too until N/A exists
-List<String> missingPlotFields(PlotData plot, ProtocolDefinition? protocol) {
+// field is the plot card field to jump to; label is what the crew reads
+typedef MissingField = ({String field, String label});
+
+List<String> missingPlotFields(PlotData plot, ProtocolDefinition? protocol) =>
+    [for (final missing in missingPlotFieldList(plot, protocol)) missing.label];
+
+// Mirrors what the form requires at submit; a field marked N/A counts as answered
+List<MissingField> missingPlotFieldList(PlotData plot, ProtocolDefinition? protocol) {
   bool shown(String id) => !(protocol?.isFieldHidden(id) ?? false);
   final require100 = protocol?.speciesConfig.require100Percent ?? true;
   final total = plotCoverTotal(plot);
+  bool na(String field) => plot.notApplicable.contains(field);
   return [
-    if (shown('transect_id') && plot.transectId.trim().isEmpty) 'Transect ID',
-    if (shown('habitat_type') && plot.habitatType.isEmpty) 'Habitat type',
-    if (shown('distance_along_transect_m') && plot.distanceAlongTransect == 0) 'Distance along transect',
-    if (plot.latitude == 0 && plot.longitude == 0) 'GPS location',
-    if (shown('canopy_height_m') && plot.canopyHeightCm == null) 'Canopy height',
-    if (shown('thatch_height_m') && plot.thatchHeightCm == null) 'Thatch height',
-    if (plot.species.isEmpty) 'Species cover',
-    if (plot.species.isNotEmpty && require100 && total != 100) 'Cover adds up to $total%, not 100%',
+    if (shown('transect_id') && plot.transectId.trim().isEmpty && !na(naTransect)) (field: 'transectId', label: 'Transect ID'),
+    if (shown('habitat_type') && plot.habitatType.isEmpty) (field: 'habitatType', label: 'Habitat type'),
+    if (shown('distance_along_transect_m') && plot.distanceAlongTransect == null && !na(naDistance))
+      (field: 'distanceAlongTransect', label: 'Distance along transect'),
+    if (plot.latitude == 0 && plot.longitude == 0) (field: 'latitude', label: 'GPS location'),
+    if (shown('canopy_height_m') && plot.canopyHeightCm == null && !na(naCanopyHeight)) (field: 'canopyHeight', label: 'Canopy height'),
+    if (shown('thatch_height_m') && plot.thatchHeightCm == null && !na(naThatchHeight)) (field: 'thatchHeight', label: 'Thatch height'),
+    if (plot.species.isEmpty) (field: 'species', label: 'Species cover'),
+    if (plot.species.isNotEmpty && require100 && total != 100) (field: 'species', label: 'Cover adds up to $total%, not 100%'),
   ];
 }
 

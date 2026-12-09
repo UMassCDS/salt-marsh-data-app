@@ -7,7 +7,7 @@ import 'package:mass_marsh_app/screens/form/widgets/quadrat_picker.dart';
 import 'package:mass_marsh_app/services/protocol_service.dart';
 
 PlotData plot({double? width, double? length}) => PlotData(
-      transectId: 'T1', plotNumber: 1, habitatType: '', distanceAlongTransect: 0,
+      transectId: 'T1', plotNumber: 1, habitatType: '', distanceAlongTransect: null,
       latitude: 0, longitude: 0, species: [], quadratWidthM: width, quadratLengthM: length,
     );
 

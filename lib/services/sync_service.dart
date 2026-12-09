@@ -7,6 +7,7 @@ import 'package:logger/logger.dart';
 import '../config/env.dart';
 import '../database/app_database.dart';
 import '../models/field_outing/additional_photo.dart';
+import '../models/field_outing/not_applicable.dart';
 import 'app_logger.dart';
 import 'auth_cache.dart';
 import 'app_version_interceptor.dart';
@@ -222,9 +223,11 @@ class SyncService {
       'location_quality': veg['location_quality'],
       'plot_start_time': veg['plot_start_time'],
       'plot_end_time': veg['plot_end_time'],
+      'plot_end_state': veg['plot_end_state'],
       'elevation_m': veg['elevation_m'],
       'canopy_height_cm': veg['canopy_height_cm'],
       'thatch_height_cm': veg['thatch_height_cm'],
+      'not_applicable_fields': [...decodeNotApplicable(veg['not_applicable_fields'])]..sort(),
       'quadrat_width_m': veg['quadrat_width_m'],
       'quadrat_length_m': veg['quadrat_length_m'],
       'species_observations': jsonDecode(veg['species_observations'] as String),
