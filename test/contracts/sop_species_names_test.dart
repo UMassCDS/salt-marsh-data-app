@@ -29,4 +29,16 @@ void main() {
 
     expect(rows.map((r) => r['species_code']), containsAll(['BARE', 'DEAD', 'WRACK', 'WATER', 'ALGAE']));
   });
+
+  test('a fresh install spells the corrected scientific names the accepted way', () async {
+    final appDb = AppDatabase.forTesting(path: inMemoryDatabasePath);
+    addTearDown(appDb.close);
+    final rows = await (await appDb.database).query('species_lookup', columns: ['species_code', 'scientific_name']);
+    final scientific = {for (final r in rows) r['species_code'] as String: r['scientific_name'] as String?};
+
+    expect(scientific['AGMAR'], 'Agalinis maritima');
+    expect(scientific['MYPEN'], 'Myrica pensylvanica');
+    expect(scientific['SYTEN'], 'Symphyotrichum tenuifolium');
+    expect(scientific['TECAN'], 'Teucrium canadense');
+  });
 }
