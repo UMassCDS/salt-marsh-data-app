@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:sqflite/sqflite.dart' show ConflictAlgorithm;
+import 'package:sqflite/sqflite.dart' show ConflictAlgorithm, Database;
 import '../config/env.dart';
 import '../database/app_database.dart';
 import 'app_logger.dart';
@@ -26,6 +26,20 @@ Map<String, Object?> speciesCacheRow(Map<String, dynamic> item) => {
       'common_name': item['common_name'] as String?,
       'active': 1,
     };
+
+// The server list is the source of truth, so a code it dropped or turned into an alias stops being offered
+Future<void> cacheServerSpecies(Database db, List<dynamic> raw) async {
+  if (raw.isEmpty) return;
+  final rows = raw.map((item) => speciesCacheRow(item as Map<String, dynamic>)).toList();
+  final codes = rows.map((r) => r['species_code']).toList();
+  final batch = db.batch();
+  for (final row in rows) {
+    batch.insert('species_lookup', row, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+  batch.update('species_lookup', {'active': 0},
+      where: 'species_code NOT IN (${List.filled(codes.length, '?').join(', ')})', whereArgs: codes);
+  await batch.commit(noResult: true);
+}
 
 class SpeciesService {
   static final SpeciesService instance = SpeciesService._();
@@ -72,12 +86,7 @@ class SpeciesService {
   }
 
   Future<void> _cacheSpecies(List<dynamic> raw) async {
-    final db = await AppDatabase.instance.database;
-    final batch = db.batch();
-    for (final item in raw) {
-      batch.insert('species_lookup', speciesCacheRow(item as Map<String, dynamic>), conflictAlgorithm: ConflictAlgorithm.replace);
-    }
-    await batch.commit(noResult: true);
+    await cacheServerSpecies(await AppDatabase.instance.database, raw);
   }
 
   Future<List<SpeciesItem>> _loadFromCache() async {

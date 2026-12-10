@@ -370,7 +370,6 @@ class AppDatabase {
       ('LICAR', 'Limonium carolinianum', 'Sea Lavender'),
       ('GLMAR', 'Glaux maritima', 'Sea Milkwort'),
       ('PUMAR', 'Puccinellia maritima', 'Seashore Alkali Grass'),
-      ('TRMAR2', 'Triglochin maritima', 'Seaside Arrowgrass'),
       ('SOSEM', 'Solidago sempervirens', 'Seaside Goldenrod'),
       ('PLMAR', 'Plantago maritima', 'Seaside Plantain'),
       ('ARANS', 'Argentina anserina', 'Silverweed'),
