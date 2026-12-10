@@ -27,8 +27,8 @@ void main() {
     expect(decodeNotApplicable(null), isEmpty);
   });
 
-  test('marking a field N/A empties its value, and unmarking leaves it empty to type into', () {
-    final plot = filledPlot();
+  test('marking a field N/A empties its value, and unmarking brings the typed value back', () {
+    final plot = filledPlot()..plotId = generatePlotId('T2', 3);
     addTearDown(plot.dispose);
 
     for (final field in kNotApplicableFields) {
@@ -37,9 +37,26 @@ void main() {
     expect((plot.transectId, plot.distanceAlongTransect, plot.canopyHeightCm, plot.thatchHeightCm), ('', null, null, null));
     expect(plot.notApplicable, kNotApplicableFields);
 
+    for (final field in kNotApplicableFields) {
+      setNotApplicable(plot, field, false);
+    }
+    expect((plot.transectId, plot.distanceAlongTransect, plot.canopyHeightCm, plot.thatchHeightCm), ('T2', 12.5, 40, 6));
+    expect(plot.notApplicable, isEmpty);
+    expect(plot.plotId, generatePlotId('T2', 3));
+  });
+
+  test('a field that was empty before N/A is still empty after unmarking, and a second N/A tap keeps the saved value', () {
+    final plot = filledPlot()..canopyHeightCm = null;
+    addTearDown(plot.dispose);
+
+    setNotApplicable(plot, naCanopyHeight, true);
     setNotApplicable(plot, naCanopyHeight, false);
-    expect(plot.notApplicable.contains(naCanopyHeight), isFalse);
     expect(plot.canopyHeightCm, isNull);
+
+    setNotApplicable(plot, naThatchHeight, true);
+    setNotApplicable(plot, naThatchHeight, true);
+    setNotApplicable(plot, naThatchHeight, false);
+    expect(plot.thatchHeightCm, 6);
   });
 
   test('an N/A transect regenerates an automatic plot ID but keeps a typed one', () {

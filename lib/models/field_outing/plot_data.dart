@@ -48,6 +48,10 @@ class PlotData {
   double? quadratWidthM;
   double? quadratLengthM;
   Set<String> notApplicable;
+  // Kept only in memory so tapping N/A by mistake and back again does not lose the value
+  final Map<String, Object> valuesBeforeNotApplicable = {};
+  // Set once a check found this plot incomplete, so its empty fields show red
+  bool showMissing = false;
   final TextEditingController latController;
   final TextEditingController lngController;
   final TextEditingController plotIdController;

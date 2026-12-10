@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../constants/species_constants.dart';
+import '../../../utils/plot_validation.dart';
 import '../../../models/field_outing/plot_data.dart';
 import '../../../services/species_service.dart';
 
@@ -193,7 +194,7 @@ class SpeciesCoverInputState extends State<SpeciesCoverInput> {
             fontStyle: scientificName.isEmpty ? FontStyle.normal : FontStyle.italic,
             fontWeight: FontWeight.w600,
           ),
-          maxLines: 1,
+          maxLines: scientificName.isEmpty ? 2 : 1,
           overflow: TextOverflow.ellipsis,
         ),
         if (scientificName.isNotEmpty)
@@ -287,7 +288,7 @@ class SpeciesCoverInputState extends State<SpeciesCoverInput> {
           children: [
             Flexible(
               child: Text(
-                'Species in this Plot (${plot.species.length})',
+                'Cover classes in this plot (${plot.species.length})',
                 style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -325,7 +326,7 @@ class SpeciesCoverInputState extends State<SpeciesCoverInput> {
           // .commonName, not .label - label already has "CODE - " baked in,
           // and the row below prepends code again, showing it twice
           final commonName = speciesMap[code]?.commonName ?? _pinnedLabels[code];
-          final commonLabel = commonName ?? code;
+          final commonLabel = coverRowLabel(code, commonName ?? code);
           final scientificName = speciesMap[code]?.scientificName ?? '';
           final controller = plot.pinnedControllers[code];
           final currentValue = plot.species
@@ -399,7 +400,7 @@ class SpeciesCoverInputState extends State<SpeciesCoverInput> {
           ...extraSpecies.map((obs) {
             final code = obs.speciesCode;
             final item = speciesMap[code];
-            final commonLabel = item?.label ?? code;
+            final commonLabel = coverRowLabel(code, item?.label ?? code);
             final scientificName = item?.scientificName ?? '';
             final controller = plot.extraControllers[code] ??
                 TextEditingController(text: obs.percentageCover.toString());

@@ -12,6 +12,7 @@ import 'end_plot.dart';
 import 'quadrat_picker.dart';
 import 'plot_text_field.dart';
 import 'plot_time_row.dart';
+import 'missing_outline.dart';
 import 'species_cover_input.dart';
 
 class CollapsedPlotSummary extends StatelessWidget {
@@ -61,7 +62,7 @@ class CollapsedPlotSummary extends StatelessWidget {
                             ?.copyWith(fontWeight: FontWeight.w600),
                         overflow: TextOverflow.ellipsis),
                     if (plot.species.isNotEmpty)
-                      Text('${plot.species.length} species recorded',
+                      Text('${plot.species.length} cover ${plot.species.length == 1 ? 'class' : 'classes'} recorded',
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                 color: colorScheme.onSurface.withValues(alpha: 0.6),
                               )),
@@ -182,6 +183,7 @@ class PlotCard extends StatelessWidget {
                     if (canDelete)
                       IconButton(
                         icon: const Icon(Icons.delete, color: Colors.red),
+                        tooltip: 'Delete plot',
                         onPressed: onDelete,
                       ),
                   ],
@@ -208,6 +210,7 @@ class PlotCard extends StatelessWidget {
                 key: fieldKey('transectId'),
                 field: 'transectId',
                 isOptional: relaxed,
+              showMissing: plot.showMissing,
                 currentValue: plot.transectId,
                 label: 'Transect ID',
                 icon: Icons.timeline,
@@ -229,6 +232,7 @@ class PlotCard extends StatelessWidget {
                 key: fieldKey('habitatType'),
                 field: 'habitatType',
                 isOptional: relaxed,
+              showMissing: plot.showMissing,
                 currentValue: plot.habitatType,
                 label: 'Habitat Type',
                 icon: Icons.terrain,
@@ -241,6 +245,7 @@ class PlotCard extends StatelessWidget {
                 key: fieldKey('distanceAlongTransect'),
                 field: 'distanceAlongTransect',
                 isOptional: relaxed,
+              showMissing: plot.showMissing,
                 currentValue: plot.distanceAlongTransect?.toString() ?? '',
                 label: 'Distance Along Transect (m)',
                 icon: Icons.straighten,
@@ -253,6 +258,7 @@ class PlotCard extends StatelessWidget {
               key: fieldKey('latitude'),
               field: 'latitude',
               isOptional: relaxed,
+              showMissing: plot.showMissing,
               currentValue: '',
               label: 'Latitude',
               icon: Icons.location_on,
@@ -263,6 +269,7 @@ class PlotCard extends StatelessWidget {
             PlotTextField(
               field: 'longitude',
               isOptional: relaxed,
+              showMissing: plot.showMissing,
               currentValue: '',
               label: 'Longitude',
               icon: Icons.location_on,
@@ -348,6 +355,7 @@ class PlotCard extends StatelessWidget {
                 key: fieldKey('canopyHeight'),
                 field: 'canopyHeight',
                 isOptional: relaxed,
+              showMissing: plot.showMissing,
                 currentValue: plot.canopyHeightCm?.toString() ?? '',
                 label: 'Canopy Height (cm)',
                 icon: Icons.height,
@@ -363,6 +371,7 @@ class PlotCard extends StatelessWidget {
                 key: fieldKey('thatchHeight'),
                 field: 'thatchHeight',
                 isOptional: relaxed,
+              showMissing: plot.showMissing,
                 currentValue: plot.thatchHeightCm?.toString() ?? '',
                 label: 'Thatch Height (cm)',
                 icon: Icons.height,
@@ -535,14 +544,17 @@ class PlotCard extends StatelessWidget {
             const SizedBox(height: 16),
 
             // Species observations
-            SpeciesCoverInput(
-              key: fieldKey('species'),
-              plot: plot,
-              allSpecies: allSpecies,
-              onChanged: onSpeciesChanged,
-              coverIncrement: activeProtocol?.speciesConfig.coverIncrement ?? 1,
-              pinnedCodes: activeProtocol?.speciesConfig.pinnedSpecies ?? kDefaultPinnedSpecies,
-              require100Percent: activeProtocol?.speciesConfig.require100Percent ?? true,
+            MissingOutline(
+              message: plot.showMissing && !relaxed ? speciesMissingMessage(plot, activeProtocol) : null,
+              child: SpeciesCoverInput(
+                key: fieldKey('species'),
+                plot: plot,
+                allSpecies: allSpecies,
+                onChanged: onSpeciesChanged,
+                coverIncrement: activeProtocol?.speciesConfig.coverIncrement ?? 1,
+                pinnedCodes: activeProtocol?.speciesConfig.pinnedSpecies ?? kDefaultPinnedSpecies,
+                require100Percent: activeProtocol?.speciesConfig.require100Percent ?? true,
+              ),
             ),
             const SizedBox(height: 16),
             EndPlotButton(endState: plot.endState, onPressed: onEndPlot),

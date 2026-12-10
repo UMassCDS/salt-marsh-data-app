@@ -20,6 +20,7 @@ class PlotTextField extends StatelessWidget {
   final void Function(String field, String value) onChanged;
   final bool notApplicable;
   final ValueChanged<bool>? onNotApplicableChanged;
+  final bool showMissing;
 
   const PlotTextField({
     super.key,
@@ -38,6 +39,7 @@ class PlotTextField extends StatelessWidget {
     this.controller,
     this.notApplicable = false,
     this.onNotApplicableChanged,
+    this.showMissing = false,
   });
 
   @override
@@ -47,6 +49,7 @@ class PlotTextField extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 12),
         child: DropdownButtonFormField<String>(
           initialValue: currentValue.isEmpty ? null : currentValue,
+          autovalidateMode: _autovalidate,
           items: dropdownOptions!.map((option) {
             return DropdownMenuItem(
               value: option,
@@ -110,11 +113,14 @@ class PlotTextField extends StatelessWidget {
     );
   }
 
+  AutovalidateMode? get _autovalidate => showMissing ? AutovalidateMode.always : null;
+
   Widget _valueField() {
     return TextFormField(
       key: ValueKey('$field-value'),
       controller: controller,
       initialValue: controller != null ? null : currentValue,
+      autovalidateMode: _autovalidate,
       decoration: InputDecoration(
         labelText: label,
         border: const OutlineInputBorder(),
