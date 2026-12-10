@@ -801,12 +801,12 @@ class _FormScreenState extends ConsumerState<FormScreen>
                               // COMMON FIELDS FOR ALL FORMS
                               const SectionHeader('Field Session Information'),
                               ReadOnlyField(
-                                'Observer',
+                                'Submitted by',
                                 ref.watch(authProvider).user?.fullName ?? '',
                                 Icons.person,
                               ),
                               AppTextField(_siteNameController, 'Site Name', Icons.location_on, clearable: true),
-                              AppTextField(_otherMembersController, 'Other Team Members', Icons.people, maxLines: 2, clearable: true),
+                              AppTextField(_otherMembersController, 'Observers', Icons.people, maxLines: 2, clearable: true),
                               TimeField(_startTimeController, 'Start Time'),
                               TimeField(_endTimeController, 'End Time'),
                               VisibilitySelector(

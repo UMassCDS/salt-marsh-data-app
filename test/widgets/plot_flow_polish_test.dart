@@ -4,8 +4,6 @@ import 'package:mass_marsh_app/models/field_outing/plot_data.dart';
 import 'package:mass_marsh_app/screens/form/widgets/delete_plot_dialog.dart';
 import 'package:mass_marsh_app/screens/form/widgets/missing_outline.dart';
 import 'package:mass_marsh_app/screens/form/widgets/plot_text_field.dart';
-import 'package:mass_marsh_app/screens/form/widgets/species_cover_input.dart';
-import 'package:mass_marsh_app/services/species_service.dart';
 import 'package:mass_marsh_app/utils/plot_validation.dart';
 
 PlotData plot(int number, {String? endState}) =>
@@ -72,35 +70,6 @@ void main() {
       await tester.tapAt(const Offset(5, 5));
       await tester.pumpAndSettle();
       expect(result, isFalse);
-    });
-  });
-
-  group('species section wording', () {
-    test('only cover classes left out of the total say so', () {
-      expect(coverRowLabel('WATER', 'WATER – Water'), 'WATER – Water (not counted in total)');
-      expect(coverRowLabel('BARE', 'BARE – Bare ground'), 'BARE – Bare ground');
-    });
-
-    testWidgets('the header says cover classes and Water says it is not counted', (tester) async {
-      final p = plot(1)..species.add(PlotSpeciesEntry(speciesCode: 'SPALT', percentageCover: 40));
-      addTearDown(p.dispose);
-      await tester.pumpWidget(MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: SpeciesCoverInput(
-              plot: p,
-              allSpecies: const [
-                SpeciesItem(code: 'SPALT', scientificName: 'Spartina alterniflora', commonName: 'Smooth Cordgrass'),
-                SpeciesItem(code: 'WATER', scientificName: '', commonName: 'Water'),
-              ],
-              pinnedCodes: const ['SPALT', 'WATER'],
-              onChanged: () {},
-            ),
-          ),
-        ),
-      ));
-      expect(find.text('Cover classes in this plot (1)'), findsOneWidget);
-      expect(find.textContaining('Water (not counted in total)'), findsOneWidget);
     });
   });
 

@@ -146,13 +146,13 @@ class _OutingDetailsScreenState extends ConsumerState<OutingDetailsScreen> {
               children: [
                 _InfoRow(
                     icon: Icons.person_outline,
-                    label: 'Observer',
+                    label: 'Submitted by',
                     value: ref.watch(authProvider).user?.fullName ?? 'Unknown'),
                 if (session.otherMembers != null &&
                     session.otherMembers!.isNotEmpty)
                   _InfoRow(
                       icon: Icons.group_outlined,
-                      label: 'Other Members',
+                      label: 'Observers',
                       value: session.otherMembers!),
                 if (session.startTime != null)
                   _InfoRow(

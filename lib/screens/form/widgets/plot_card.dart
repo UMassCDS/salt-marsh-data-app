@@ -12,6 +12,7 @@ import 'end_plot.dart';
 import 'quadrat_picker.dart';
 import 'plot_text_field.dart';
 import 'plot_time_row.dart';
+import 'habitat_field.dart';
 import 'missing_outline.dart';
 import 'species_cover_input.dart';
 
@@ -81,16 +82,6 @@ class CollapsedPlotSummary extends StatelessWidget {
 }
 
 // Habitat type options for vegetation
-const List<String> kHabitatOptions = [
-  'Low Marsh',
-  'High Marsh',
-  'Pool',
-  'Upper Edge',
-  'Transition',
-  'Panne',
-  'Ditch'
-];
-
 class PlotCard extends StatelessWidget {
   final int index;
   final PlotData plot;
@@ -210,7 +201,7 @@ class PlotCard extends StatelessWidget {
                 key: fieldKey('transectId'),
                 field: 'transectId',
                 isOptional: relaxed,
-              showMissing: plot.showMissing,
+                showMissing: plot.showMissing,
                 currentValue: plot.transectId,
                 label: 'Transect ID',
                 icon: Icons.timeline,
@@ -228,24 +219,19 @@ class PlotCard extends StatelessWidget {
               onChanged: onFieldChanged,
             ),
             if (!(activeProtocol?.isFieldHidden('habitat_type') ?? false))
-              PlotTextField(
+              HabitatField(
                 key: fieldKey('habitatType'),
-                field: 'habitatType',
+                value: plot.habitatType,
                 isOptional: relaxed,
-              showMissing: plot.showMissing,
-                currentValue: plot.habitatType,
-                label: 'Habitat Type',
-                icon: Icons.terrain,
-                isDropdown: true,
-                dropdownOptions: kHabitatOptions,
-                onChanged: onFieldChanged,
+                showMissing: plot.showMissing,
+                onChanged: (value) => onFieldChanged('habitatType', value),
               ),
             if (!(activeProtocol?.isFieldHidden('distance_along_transect_m') ?? false))
               PlotTextField(
                 key: fieldKey('distanceAlongTransect'),
                 field: 'distanceAlongTransect',
                 isOptional: relaxed,
-              showMissing: plot.showMissing,
+                showMissing: plot.showMissing,
                 currentValue: plot.distanceAlongTransect?.toString() ?? '',
                 label: 'Distance Along Transect (m)',
                 icon: Icons.straighten,
@@ -355,7 +341,7 @@ class PlotCard extends StatelessWidget {
                 key: fieldKey('canopyHeight'),
                 field: 'canopyHeight',
                 isOptional: relaxed,
-              showMissing: plot.showMissing,
+                showMissing: plot.showMissing,
                 currentValue: plot.canopyHeightCm?.toString() ?? '',
                 label: 'Canopy Height (cm)',
                 icon: Icons.height,
@@ -371,7 +357,7 @@ class PlotCard extends StatelessWidget {
                 key: fieldKey('thatchHeight'),
                 field: 'thatchHeight',
                 isOptional: relaxed,
-              showMissing: plot.showMissing,
+                showMissing: plot.showMissing,
                 currentValue: plot.thatchHeightCm?.toString() ?? '',
                 label: 'Thatch Height (cm)',
                 icon: Icons.height,
