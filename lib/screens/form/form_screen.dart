@@ -30,6 +30,7 @@ import '../../utils/photo_storage.dart';
 import '../../utils/snackbar_utils.dart';
 import '../../utils/plot_timing.dart';
 import '../../utils/plot_validation.dart';
+import 'widgets/delete_plot_dialog.dart';
 import 'widgets/end_plot.dart';
 import '../../utils/time_format.dart';
 import 'widgets/action_bar.dart';
@@ -769,7 +770,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
       ),
       floatingActionButton: widget.monitoringType == 'vegetation'
           ? FloatingActionButton.extended(
-              onPressed: _addNewPlot,
+              onPressed: _onAddPlotPressed,
               icon: const Icon(Icons.add),
               label: const Text('Add Plot'),
             )
@@ -961,19 +962,21 @@ class _FormScreenState extends ConsumerState<FormScreen>
     );
   }
 
-  Future<void> _endPlot(PlotData plot) async {
+  // Returns whether the plot was ended
+  Future<bool> _endPlot(PlotData plot) async {
     final missing = missingPlotFieldList(plot, _activeProtocol);
     if (missing.isNotEmpty) {
+      setState(() => plot.showMissing = true);
       final choice = await showEndPlotMissingDialog(context, plot.plotNumber, missing);
-      if (!mounted) return;
+      if (!mounted) return false;
       switch (choice) {
         case GoToMissingField(:final field):
-          await jumpToField(_fieldKey(plot.localId, field).currentContext);
-          return;
+          await _goToField(plot, field);
+          return false;
         case EndPlotAnyway():
           break;
         case null:
-          return;
+          return false;
       }
     }
     setState(() {
@@ -987,9 +990,27 @@ class _FormScreenState extends ConsumerState<FormScreen>
         duration: const Duration(seconds: 2),
       ));
     }
+    return true;
   }
 
-  void _deletePlot(int index) {
+  // The plot may be collapsed when reached from Add Plot, so open it before jumping
+  Future<void> _goToField(PlotData plot, String field) async {
+    if (_expandedPlotLocalId != plot.localId) {
+      setState(() => _expandedPlotLocalId = plot.localId);
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
+    }
+    await jumpToField(_fieldKey(plot.localId, field).currentContext);
+  }
+
+  Future<void> _onAddPlotPressed() async {
+    final previous = previousPlotToEnd(_plots);
+    if (previous != null && !await _endPlot(previous)) return;
+    if (mounted) _addNewPlot();
+  }
+
+  Future<void> _deletePlot(int index) async {
+    if (!await confirmDeletePlot(context, _plots[index].plotNumber) || !mounted) return;
     setState(() {
       final removed = _plots.removeAt(index);
       _plotCardKeys.remove(removed.localId);

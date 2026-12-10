@@ -41,3 +41,16 @@ void endPlot(PlotData plot, DateTime now, {required bool complete}) {
   plot.plotEndTime = now;
   plot.endState = complete ? plotEnded : plotEndedIncomplete;
 }
+
+// Add Plot runs the End Plot check on this one so a plot is never left behind unended
+PlotData? previousPlotToEnd(List<PlotData> plots) => plots.isNotEmpty && plots.last.endState == null ? plots.last : null;
+
+String coverRowLabel(String code, String label) =>
+    kCoverExcludedSpeciesCodes.contains(code) ? '$label (not counted in total)' : label;
+
+String? speciesMissingMessage(PlotData plot, ProtocolDefinition? protocol) {
+  for (final missing in missingPlotFieldList(plot, protocol)) {
+    if (missing.field == 'species') return missing.label;
+  }
+  return null;
+}
