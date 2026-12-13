@@ -6,8 +6,8 @@ part of 'organization.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$OrganizationImpl _$$OrganizationImplFromJson(Map<String, dynamic> json) =>
-    _$OrganizationImpl(
+_Organization _$OrganizationFromJson(Map<String, dynamic> json) =>
+    _Organization(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
       slug: json['slug'] as String,
@@ -16,13 +16,14 @@ _$OrganizationImpl _$$OrganizationImplFromJson(Map<String, dynamic> json) =>
       isActive: json['isActive'] as bool? ?? true,
       userRole: json['userRole'] as String,
       defaultVisibility: json['defaultVisibility'] as String? ?? 'public',
+      canSetPrivate: json['canSetPrivate'] as bool? ?? false,
       memberCount: (json['memberCount'] as num?)?.toInt(),
       createdAt: json['createdAt'] == null
           ? null
           : DateTime.parse(json['createdAt'] as String),
     );
 
-Map<String, dynamic> _$$OrganizationImplToJson(_$OrganizationImpl instance) =>
+Map<String, dynamic> _$OrganizationToJson(_Organization instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
@@ -32,6 +33,7 @@ Map<String, dynamic> _$$OrganizationImplToJson(_$OrganizationImpl instance) =>
       'isActive': instance.isActive,
       'userRole': instance.userRole,
       'defaultVisibility': instance.defaultVisibility,
+      'canSetPrivate': instance.canSetPrivate,
       'memberCount': instance.memberCount,
       'createdAt': instance.createdAt?.toIso8601String(),
     };
