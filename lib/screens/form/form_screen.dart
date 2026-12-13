@@ -145,22 +145,37 @@ class _FormScreenState extends ConsumerState<FormScreen>
     _autosave.schedule();
   }
 
+  // Vegetation sessions take their times from the plots; other types have no plots and keep the fields
+  bool get _sessionTimesFromPlots => widget.monitoringType == 'vegetation';
+
   void _trackPlotTimes() {
-    if (!updatePlotTimes(_plots, DateTime.now())) return;
+    final changed = updatePlotTimes(_plots, DateTime.now());
     final firstStart = earliestPlotStart(_plots);
-    if (_startTimeController.text.isEmpty && firstStart != null) {
-      _startTimeController.text = formatClockTime(firstStart);
+    if (firstStart != null && (_sessionTimesFromPlots || _startTimeController.text.isEmpty)) {
+      _startTimeController.text = formatClockTime(firstStart.toLocal());
     }
-    if (mounted) setState(() {});
+    if (changed && mounted) setState(() {});
   }
 
-  // Submitting ends the session: the open plot ends now and an empty end time is filled in
+  // Submitting ends the session: the open plot ends now and the end time follows the last plot
   void _endSessionTimes() {
     final now = DateTime.now();
     endOpenPlots(_plots, now);
-    if (_endTimeController.text.isEmpty && _plots.any((p) => p.plotStartTime != null)) {
+    if (_sessionTimesFromPlots) {
+      _trackPlotTimes();
+      final lastEnd = latestPlotEnd(_plots);
+      if (lastEnd != null) _endTimeController.text = formatClockTime(lastEnd.toLocal());
+    } else if (_endTimeController.text.isEmpty && _plots.any((p) => p.plotStartTime != null)) {
       _endTimeController.text = formatClockTime(now);
     }
+  }
+
+  String _sessionTimesFromPlotsText() {
+    final start = earliestPlotStart(_plots);
+    if (start == null) return 'Starts with the first plot';
+    final open = _plots.any((p) => p.plotStartTime != null && p.plotEndTime == null);
+    final end = latestPlotEnd(_plots);
+    return '${formatClockTime(start.toLocal())} - ${open || end == null ? 'in progress' : formatClockTime(end.toLocal())}';
   }
 
   // Snapshot of the form state at the last save (or initial load), used to
@@ -805,8 +820,12 @@ class _FormScreenState extends ConsumerState<FormScreen>
                               ),
                               AppTextField(_siteNameController, 'Site Name', Icons.location_on, clearable: true),
                               AppTextField(_otherMembersController, 'Observers', Icons.people, maxLines: 2, clearable: true),
-                              TimeField(_startTimeController, 'Start Time'),
-                              TimeField(_endTimeController, 'End Time'),
+                              if (_sessionTimesFromPlots)
+                                ReadOnlyField('Session time (from plot times)', _sessionTimesFromPlotsText(), Icons.schedule)
+                              else ...[
+                                TimeField(_startTimeController, 'Start Time'),
+                                TimeField(_endTimeController, 'End Time'),
+                              ],
                               VisibilitySelector(
                                 visibility: _visibility,
                                 embargoUntil: _embargoUntil,

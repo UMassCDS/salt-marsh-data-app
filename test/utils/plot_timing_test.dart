@@ -115,6 +115,13 @@ void main() {
     expect(earliestPlotStart([emptyPlot(1)]), isNull);
   });
 
+  test('the session ends when its last plot ended, even if that plot was not the last one added', () {
+    final first = emptyPlot(1)..plotEndTime = t3;
+    final second = emptyPlot(2)..plotEndTime = t2;
+    expect(latestPlotEnd([first, second, emptyPlot(3)]), t3);
+    expect(latestPlotEnd([emptyPlot(1)]), isNull);
+  });
+
   test('times are written with the device UTC offset so they line up with RTK logs', () {
     final local = DateTime(2026, 7, 1, 9, 14, 5, 123);
     final written = isoWithOffset(local);
