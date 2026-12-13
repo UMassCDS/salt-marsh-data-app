@@ -178,6 +178,33 @@ class SpeciesCoverInputState extends State<SpeciesCoverInput> {
     widget.onChanged();
   }
 
+  // Scientific name first, matching the plot rows; cover types like BARE have none
+  Widget _searchResultTile(ThemeData theme,
+      {required String scientificName,
+      required String codeAndCommon,
+      bool muted = false,
+      required Widget trailing,
+      required VoidCallback onTap}) {
+    final color = muted ? theme.colorScheme.onSurfaceVariant : null;
+    final hasScientific = scientificName.isNotEmpty;
+    return ListTile(
+      dense: true,
+      title: Text(
+        hasScientific ? scientificName : codeAndCommon,
+        style: theme.textTheme.bodyMedium?.copyWith(
+          color: color,
+          fontStyle: hasScientific ? FontStyle.italic : FontStyle.normal,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      subtitle: hasScientific
+          ? Text(codeAndCommon, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant))
+          : null,
+      trailing: trailing,
+      onTap: onTap,
+    );
+  }
+
   Widget _speciesLabel(BuildContext context, String code, String commonLabel, String scientificName,
       {required bool isWideScreen}) {
     final theme = Theme.of(context);
@@ -487,33 +514,20 @@ class SpeciesCoverInputState extends State<SpeciesCoverInput> {
                   final code = pinnedMatches[i];
                   final item = speciesMap[code];
                   final commonLabel = item?.commonName ?? _pinnedLabels[code] ?? code;
-                  return ListTile(
-                    dense: true,
-                    title: Text(
-                      '$code – $commonLabel (pinned)',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                    subtitle: Text(
-                      item?.scientificName ?? '',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontStyle: FontStyle.italic,
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
+                  return _searchResultTile(
+                    theme,
+                    scientificName: item?.scientificName ?? '',
+                    codeAndCommon: '$code – $commonLabel (pinned)',
+                    muted: true,
                     trailing: const Icon(Icons.arrow_upward, size: 18),
                     onTap: () => _jumpToPinned(code),
                   );
                 }
                 final s = filtered[i - pinnedMatches.length];
-                return ListTile(
-                  dense: true,
-                  title: Text(s.label, style: theme.textTheme.bodyMedium),
-                  subtitle: Text(
-                    s.scientificName,
-                    style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
-                  ),
+                return _searchResultTile(
+                  theme,
+                  scientificName: s.scientificName,
+                  codeAndCommon: s.label,
                   trailing: const Icon(Icons.add, size: 18),
                   onTap: () => _addExtra(s),
                 );
