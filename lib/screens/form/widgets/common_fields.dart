@@ -163,14 +163,12 @@ class VisibilitySelector extends StatelessWidget {
   final String visibility;
   final String? embargoUntil;
   final ValueChanged<String> onVisibilityChanged;
-  final ValueChanged<String?> onEmbargoChanged;
 
   const VisibilitySelector({
     super.key,
     required this.visibility,
     required this.embargoUntil,
     required this.onVisibilityChanged,
-    required this.onEmbargoChanged,
   });
 
   @override
@@ -193,22 +191,17 @@ class VisibilitySelector extends StatelessWidget {
           ),
           if (visibility == 'embargo') ...[
             const SizedBox(height: 12),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.calendar_today, size: 16),
-              label: Text(embargoUntil != null
-                  ? 'Embargo until: $embargoUntil'
-                  : 'Pick embargo date'),
-              onPressed: () async {
-                final picked = await showDatePicker(
-                  context: context,
-                  initialDate: DateTime.now().add(const Duration(days: 90)),
-                  firstDate: DateTime.now(),
-                  lastDate: DateTime.now().add(const Duration(days: 3650)),
-                );
-                if (picked != null && context.mounted) {
-                  onEmbargoChanged(picked.toIso8601String().substring(0, 10));
-                }
-              },
+            Row(
+              children: [
+                const Icon(Icons.schedule, size: 18),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    embargoUntil != null ? 'Embargoed until $embargoUntil (1 year)' : 'Embargoed for 1 year',
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                  ),
+                ),
+              ],
             ),
           ],
         ],

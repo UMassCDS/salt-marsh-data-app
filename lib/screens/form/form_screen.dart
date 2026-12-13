@@ -19,6 +19,7 @@ import '../../services/draft_autosave.dart';
 import '../../services/session_defaults.dart';
 import '../../services/species_service.dart';
 import '../../services/protocol_service.dart';
+import '../../utils/embargo.dart';
 import '../../utils/jump_to_field.dart';
 import '../../utils/not_applicable.dart';
 import '../../utils/capture_feedback.dart';
@@ -831,9 +832,8 @@ class _FormScreenState extends ConsumerState<FormScreen>
                                 embargoUntil: _embargoUntil,
                                 onVisibilityChanged: (v) => setState(() {
                                   _visibility = v;
-                                  if (v != 'embargo') _embargoUntil = null;
+                                  _embargoUntil = v == 'embargo' ? oneYearEmbargo(DateTime.now()) : null;
                                 }),
-                                onEmbargoChanged: (d) => setState(() => _embargoUntil = d),
                               ),
 
                               const SizedBox(height: 24),
