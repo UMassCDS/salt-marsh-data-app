@@ -7,7 +7,7 @@ import 'package:mass_marsh_app/screens/form/widgets/plot_text_field.dart';
 import 'package:mass_marsh_app/utils/plot_validation.dart';
 
 PlotData plot(int number, {String? endState}) =>
-    PlotData(transectId: 'T1', plotNumber: number, habitatType: '', distanceAlongTransect: null, latitude: 0, longitude: 0, species: [])
+    PlotData(transectId: 'T1', plotNumber: number, habitatType: '', distanceAlongTransect: null, species: [])
       ..endState = endState;
 
 Future<void> openDeleteDialog(WidgetTester tester) async {

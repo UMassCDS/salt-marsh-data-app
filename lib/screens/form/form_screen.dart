@@ -371,8 +371,6 @@ class _FormScreenState extends ConsumerState<FormScreen>
         plotId: _generatePlotId('', 1),
         habitatType: '',
         distanceAlongTransect: null,
-        latitude: 0,
-        longitude: 0,
         species: [],
       ));
       _expandedPlotLocalId = _plots.first.localId;
@@ -1049,10 +1047,10 @@ class _FormScreenState extends ConsumerState<FormScreen>
         case 'distanceAlongTransect':
           _plots[plotIndex].distanceAlongTransect = double.tryParse(value);
         case 'latitude':
-          _plots[plotIndex].latitude = double.tryParse(value) ?? 0;
+          _plots[plotIndex].latitude = double.tryParse(value);
           _markLocationManual(plotIndex);
         case 'longitude':
-          _plots[plotIndex].longitude = double.tryParse(value) ?? 0;
+          _plots[plotIndex].longitude = double.tryParse(value);
           _markLocationManual(plotIndex);
         case 'canopyHeight':
           _plots[plotIndex].canopyHeightCm = int.tryParse(value);
@@ -1101,8 +1099,6 @@ class _FormScreenState extends ConsumerState<FormScreen>
         plotIdManuallySet: inheritedManualId,
         habitatType: '',
         distanceAlongTransect: null,
-        latitude: 0,
-        longitude: 0,
         species: [],
         rtkPointNumber: autoRtk,
         pinnedCodes: _activeProtocol?.speciesConfig.pinnedSpecies ?? kDefaultPinnedSpecies,
@@ -1132,7 +1128,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
     try {
       var lat = _plots[plotIndex].latitude;
       var lon = _plots[plotIndex].longitude;
-      if (lat == 0 && lon == 0) {
+      if (lat == null || lon == null) {
         // Mirrors _getGPSLocation's permission handling - on a fresh
         // install nothing has requested location access yet, so this
         // photo-time stamp needs to ask too, not just the GPS button

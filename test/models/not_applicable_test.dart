@@ -110,7 +110,7 @@ void main() {
   });
 
   test('marking a field N/A counts as starting the plot', () {
-    final plot = PlotData(transectId: '', plotNumber: 1, habitatType: '', distanceAlongTransect: null, latitude: 0, longitude: 0);
+    final plot = PlotData(transectId: '', plotNumber: 1, habitatType: '', distanceAlongTransect: null);
     addTearDown(plot.dispose);
     expect(plotHasEnteredData(plot), isFalse);
 

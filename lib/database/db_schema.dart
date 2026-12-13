@@ -11,7 +11,7 @@ class DbSchema {
 
     // Data tables
     _fieldOutingsTable,
-    _vegetationRecordsTable,
+    vegetationRecordsTable,
     _hydrologyRecordsTable,
     _elevationRecordsTable,
 
@@ -114,7 +114,7 @@ class DbSchema {
     )
   ''';
 
-  static const String _vegetationRecordsTable = '''
+  static const String vegetationRecordsTable = '''
     CREATE TABLE IF NOT EXISTS vegetation_records (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       local_id TEXT UNIQUE,
@@ -125,8 +125,8 @@ class DbSchema {
       plot_id TEXT,
       habitat_type TEXT,
       distance_along_transect_m REAL,
-      latitude REAL NOT NULL,
-      longitude REAL NOT NULL,
+      latitude REAL,
+      longitude REAL,
       elevation_m REAL,
       accuracy_m REAL,
       location_quality TEXT,

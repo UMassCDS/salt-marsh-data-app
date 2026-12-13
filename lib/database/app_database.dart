@@ -15,7 +15,7 @@ import 'seeds/template_seeds.dart';
 /// Main database class for MassMarsh app
 class AppDatabase {
   static const String _dbName = 'mass_marsh.db';
-  static const int _dbVersion = 16;
+  static const int _dbVersion = 17;
 
   static final AppDatabase _instance = AppDatabase._internal();
 
@@ -311,6 +311,23 @@ class AppDatabase {
       // Older versions saved a blank distance as 0 and offered no way to enter a real 0
       await db.execute('UPDATE vegetation_records SET distance_along_transect_m = NULL WHERE distance_along_transect_m = 0');
     }
+    if (oldVersion < 17) {
+      await _allowBlankPlotLocation(db);
+    }
+  }
+
+  // SQLite cannot drop NOT NULL in place; older versions saved a plot without a fix as 0,0
+  Future<void> _allowBlankPlotLocation(Database db) async {
+    Future<List<String>> columnsOf(String table) async =>
+        [for (final c in await db.rawQuery('PRAGMA table_info($table)')) c['name'] as String];
+    final oldColumns = (await columnsOf('vegetation_records')).toSet();
+    await db.execute(DbSchema.vegetationRecordsTable.replaceFirst('vegetation_records', '_vegetation_records_new'));
+    final shared = (await columnsOf('_vegetation_records_new')).where(oldColumns.contains).join(', ');
+    await db.execute('INSERT INTO _vegetation_records_new ($shared) SELECT $shared FROM vegetation_records');
+    await db.execute('DROP TABLE vegetation_records');
+    await db.execute('ALTER TABLE _vegetation_records_new RENAME TO vegetation_records');
+    await db.execute('CREATE INDEX IF NOT EXISTS idx_veg_outing ON vegetation_records(outing_id)');
+    await db.execute('UPDATE vegetation_records SET latitude = NULL, longitude = NULL WHERE latitude = 0 AND longitude = 0');
   }
 
   Future<void> _addColumnIfMissing(Database db, String table, String column, String sqlType) async {

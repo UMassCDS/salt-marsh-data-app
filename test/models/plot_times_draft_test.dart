@@ -11,8 +11,6 @@ void main() {
       plotNumber: 1,
       habitatType: '',
       distanceAlongTransect: null,
-      latitude: 0,
-      longitude: 0,
       canopyHeightCm: 40,
       species: [],
       plotStartTime: start,
@@ -20,7 +18,7 @@ void main() {
     );
     final unstarted = PlotData(
       transectId: 'T1', plotNumber: 2, habitatType: '', distanceAlongTransect: null,
-      latitude: 0, longitude: 0, species: [],
+      species: [],
     );
 
     final rows = DraftSnapshot(monitoringType: 'vegetation', singleRecordLocalId: 'x', plots: [plot, unstarted]).toChildRows();
@@ -36,7 +34,7 @@ void main() {
   test('heights are saved as whole centimetres and blank stays blank, not zero', () {
     PlotData plot({int? canopy, int? thatch}) => PlotData(
           transectId: 'T1', plotNumber: 1, habitatType: '', distanceAlongTransect: null,
-          latitude: 0, longitude: 0, species: [], canopyHeightCm: canopy, thatchHeightCm: thatch,
+          species: [], canopyHeightCm: canopy, thatchHeightCm: thatch,
         );
     final rows = DraftSnapshot(
       monitoringType: 'vegetation',

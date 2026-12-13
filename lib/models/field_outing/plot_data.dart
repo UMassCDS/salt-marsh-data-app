@@ -27,8 +27,8 @@ class PlotData {
   bool plotIdManuallySet;
   String habitatType;
   double? distanceAlongTransect;
-  double latitude;
-  double longitude;
+  double? latitude;
+  double? longitude;
   double? accuracyM;
   String? locationQuality;
   int? canopyHeightCm;
@@ -67,8 +67,8 @@ class PlotData {
     this.plotIdManuallySet = false,
     required this.habitatType,
     required this.distanceAlongTransect,
-    required this.latitude,
-    required this.longitude,
+    this.latitude,
+    this.longitude,
     this.accuracyM,
     this.locationQuality,
     this.canopyHeightCm,
@@ -91,8 +91,8 @@ class PlotData {
   })  : localId = localId ?? 'veg_${const Uuid().v4()}',
         additionalPhotos = additionalPhotos ?? [],
         notApplicable = notApplicable ?? {},
-        latController = TextEditingController(text: latitude == 0 ? '' : latitude.toString()),
-        lngController = TextEditingController(text: longitude == 0 ? '' : longitude.toString()),
+        latController = TextEditingController(text: latitude?.toString() ?? ''),
+        lngController = TextEditingController(text: longitude?.toString() ?? ''),
         plotIdController = TextEditingController(text: plotId),
         rtkPointNumberController = TextEditingController(text: rtkPointNumber ?? ''),
         pinnedControllers = Map.fromEntries(
@@ -143,8 +143,8 @@ class PlotData {
       plotIdManuallySet: (record['plot_id'] as String?)?.isNotEmpty ?? false,
       habitatType: record['habitat_type'] as String? ?? '',
       distanceAlongTransect: (record['distance_along_transect_m'] as num?)?.toDouble(),
-      latitude: (record['latitude'] as num?)?.toDouble() ?? 0.0,
-      longitude: (record['longitude'] as num?)?.toDouble() ?? 0.0,
+      latitude: (record['latitude'] as num?)?.toDouble(),
+      longitude: (record['longitude'] as num?)?.toDouble(),
       accuracyM: (record['accuracy_m'] as num?)?.toDouble(),
       locationQuality: record['location_quality'] as String?,
       canopyHeightCm: (record['canopy_height_cm'] as num?)?.round(),
@@ -166,6 +166,8 @@ class PlotData {
       pinnedCodes: pinnedCodes,
     );
   }
+
+  bool get hasLocation => latitude != null && longitude != null;
 
   void dispose() {
     latController.dispose();

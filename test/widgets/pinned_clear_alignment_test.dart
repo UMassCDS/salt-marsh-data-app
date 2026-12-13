@@ -16,8 +16,6 @@ Future<PlotData> pumpCover(WidgetTester tester, {int coverIncrement = 1}) async 
     plotNumber: 1,
     habitatType: '',
     distanceAlongTransect: null,
-    latitude: 0,
-    longitude: 0,
     species: [PlotSpeciesEntry(speciesCode: 'SPALT', percentageCover: 45)],
     pinnedCodes: const ['SPALT', 'SPPAT', 'BARE'],
   );

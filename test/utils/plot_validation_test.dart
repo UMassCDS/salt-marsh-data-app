@@ -30,7 +30,7 @@ ProtocolDefinition protocol({List<String> hidden = const [], bool require100 = t
 void main() {
   group('missing values', () {
     test('each missing value names the plot card field to jump to', () {
-      final plot = PlotData(transectId: '', plotNumber: 1, habitatType: '', distanceAlongTransect: null, latitude: 0, longitude: 0, species: []);
+      final plot = PlotData(transectId: '', plotNumber: 1, habitatType: '', distanceAlongTransect: null, species: []);
       expect([for (final m in missingPlotFieldList(plot, protocol())) m.field],
           ['transectId', 'habitatType', 'distanceAlongTransect', 'latitude', 'canopyHeight', 'thatchHeight', 'species']);
     });
@@ -40,7 +40,7 @@ void main() {
     });
 
     test('blank fields, no GPS, no species are all listed', () {
-      final plot = PlotData(transectId: '', plotNumber: 1, habitatType: '', distanceAlongTransect: null, latitude: 0, longitude: 0, species: []);
+      final plot = PlotData(transectId: '', plotNumber: 1, habitatType: '', distanceAlongTransect: null, species: []);
       expect(missingPlotFields(plot, protocol()), [
         'Transect ID',
         'Habitat type',
@@ -50,6 +50,12 @@ void main() {
         'Thatch height',
         'Species cover',
       ]);
+    });
+
+    test('GPS counts once both coordinates are set, and a typed 0 is a real coordinate', () {
+      List<String> gps(PlotData plot) => [for (final m in missingPlotFieldList(plot, protocol())) m.field].where((f) => f == 'latitude').toList();
+      expect(gps(completePlot()..longitude = null), ['latitude']);
+      expect(gps(completePlot()..latitude = 0.0), isEmpty);
     });
 
     test('fields a protocol hides are never required', () {
