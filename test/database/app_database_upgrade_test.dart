@@ -5,8 +5,8 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import '../support/known_gap.dart';
 import '../support/sync_harness.dart' show useInMemorySqlite;
 
-const currentVersion = 16;
-const oldVersions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+const currentVersion = 17;
+const oldVersions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
 
 // Only v7 and later ever shipped in a tagged release; v1 and v2 fixtures are reconstructed from the migrations
 const knownGaps = <String, Map<int, String>>{
@@ -16,19 +16,10 @@ const knownGaps = <String, Map<int, String>>{
     3: 'vegetation_records keeps NOT NULL constraints that a fresh install dropped',
     4: 'vegetation_records keeps NOT NULL constraints that a fresh install dropped',
     5: 'vegetation_records keeps NOT NULL constraints that a fresh install dropped',
-    6: 'vegetation_records keeps NOT NULL constraints that a fresh install dropped',
   },
   'keeps the existing rows': {
     1: 'v1 and v2 rows are lost: INSERT ... SELECT * misaligns columns after ADD COLUMN',
     2: 'v1 and v2 rows are lost: INSERT ... SELECT * misaligns columns after ADD COLUMN',
-  },
-  'accepts new rows afterwards': {
-    1: 'upgrade itself fails for v1 and v2',
-    2: 'upgrade itself fails for v1 and v2',
-    3: 'table rebuild leaves child foreign keys pointing at the dropped _field_outings_old',
-    4: 'table rebuild leaves child foreign keys pointing at the dropped _field_outings_old',
-    5: 'table rebuild leaves child foreign keys pointing at the dropped _field_outings_old',
-    6: 'vegetation_records keeps NOT NULL constraints that a fresh install dropped',
   },
 };
 
@@ -372,6 +363,35 @@ void main() {
       final upgraded = await upgrade(path);
       addTearDown(upgraded.close);
       expect(await (await upgraded.database).getVersion(), currentVersion);
+    });
+  });
+
+  group('a plot without a GPS fix saved as 0,0', () {
+    test('becomes blank, while real locations stay', () async {
+      final path = newPath('location');
+      final old = await createOldDatabase(path, 16);
+      await insertRow(old, 'field_outings', {'id': 1, 'org_id': 1, 'site_name': 'Plum Island', 'monitoring_type': 'vegetation'});
+      for (final (id, lat, lon) in [(1, 0.0, 0.0), (2, 42.7, -70.8), (3, 0.0, -70.8)]) {
+        await insertRow(old, 'vegetation_records', {
+          'id': id,
+          'local_id': 'veg-$id',
+          'outing_id': 1,
+          'plot_number': id,
+          'latitude': lat,
+          'longitude': lon,
+          'species_observations': '[]',
+        });
+      }
+      await old.close();
+
+      final upgraded = await upgrade(path);
+      addTearDown(upgraded.close);
+      final db = await upgraded.database;
+      final rows = await db.query('vegetation_records', orderBy: 'id');
+
+      expect([for (final r in rows) (r['latitude'], r['longitude'])], [(null, null), (42.7, -70.8), (0.0, -70.8)]);
+      await db.insert('vegetation_records', {'local_id': 'no-fix', 'outing_id': 1, 'plot_number': 4, 'species_observations': '[]'});
+      expect((await db.query('vegetation_records', where: "local_id = 'no-fix'")).single['latitude'], isNull);
     });
   });
 }

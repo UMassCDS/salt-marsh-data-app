@@ -266,7 +266,7 @@ class PlotCard extends StatelessWidget {
 
             // GPS Button + live/result accuracy indicator
             Builder(builder: (context) {
-              final hasFix = plot.latitude != 0 || plot.longitude != 0;
+              final hasFix = plot.hasLocation;
               final tier = plot.locationQuality;
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),

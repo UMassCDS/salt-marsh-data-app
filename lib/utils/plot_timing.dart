@@ -5,8 +5,8 @@ bool plotHasEnteredData(PlotData plot) =>
     plot.species.isNotEmpty ||
     plot.canopyHeightCm != null ||
     plot.thatchHeightCm != null ||
-    plot.latitude != 0 ||
-    plot.longitude != 0 ||
+    plot.latitude != null ||
+    plot.longitude != null ||
     plot.distanceAlongTransect != null ||
     plot.notApplicable.isNotEmpty ||
     plot.habitatType.isNotEmpty ||

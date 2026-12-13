@@ -27,7 +27,7 @@ List<MissingField> missingPlotFieldList(PlotData plot, ProtocolDefinition? proto
     if (shown('habitat_type') && plot.habitatType.isEmpty) (field: 'habitatType', label: 'Habitat type'),
     if (shown('distance_along_transect_m') && plot.distanceAlongTransect == null && !na(naDistance))
       (field: 'distanceAlongTransect', label: 'Distance along transect'),
-    if (plot.latitude == 0 && plot.longitude == 0) (field: 'latitude', label: 'GPS location'),
+    if (!plot.hasLocation) (field: 'latitude', label: 'GPS location'),
     if (shown('canopy_height_m') && plot.canopyHeightCm == null && !na(naCanopyHeight)) (field: 'canopyHeight', label: 'Canopy height'),
     if (shown('thatch_height_m') && plot.thatchHeightCm == null && !na(naThatchHeight)) (field: 'thatchHeight', label: 'Thatch height'),
     if (plot.species.isEmpty) (field: 'species', label: 'Species cover'),
