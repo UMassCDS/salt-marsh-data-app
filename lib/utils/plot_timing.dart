@@ -44,6 +44,11 @@ DateTime? earliestPlotStart(List<PlotData> plots) {
   return starts.isEmpty ? null : starts.first;
 }
 
+DateTime? latestPlotEnd(List<PlotData> plots) {
+  final ends = plots.map((p) => p.plotEndTime).whereType<DateTime>().toList()..sort();
+  return ends.isEmpty ? null : ends.last;
+}
+
 String isoWithOffset(DateTime time) {
   final local = time.toLocal();
   final offset = local.timeZoneOffset;
