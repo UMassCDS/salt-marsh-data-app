@@ -4,7 +4,7 @@ part 'organization.freezed.dart';
 part 'organization.g.dart';
 
 @freezed
-class Organization with _$Organization {
+abstract class Organization with _$Organization {
   const factory Organization({
     required int id,
     required String name,
@@ -14,6 +14,8 @@ class Organization with _$Organization {
     @Default(true) bool isActive,
     required String userRole, // viewer, contributor, manager, owner
     @Default('public') String defaultVisibility, // public, private, embargo
+    // Off unless a superadmin allowed Private for this org; older servers never send it
+    @Default(false) bool canSetPrivate,
     int? memberCount,
     DateTime? createdAt,
   }) = _Organization;

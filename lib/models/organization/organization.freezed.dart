@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,373 +9,305 @@ part of 'organization.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-Organization _$OrganizationFromJson(Map<String, dynamic> json) {
-  return _Organization.fromJson(json);
-}
 
 /// @nodoc
 mixin _$Organization {
-  int get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String get slug => throw _privateConstructorUsedError;
-  String? get description => throw _privateConstructorUsedError;
-  String? get contactEmail => throw _privateConstructorUsedError;
-  bool get isActive => throw _privateConstructorUsedError;
-  String get userRole =>
-      throw _privateConstructorUsedError; // viewer, contributor, manager, owner
-  String get defaultVisibility => throw _privateConstructorUsedError;
-  int? get memberCount => throw _privateConstructorUsedError;
-  DateTime? get createdAt => throw _privateConstructorUsedError;
+
+ int get id; String get name; String get slug; String? get description; String? get contactEmail; bool get isActive; String get userRole;// viewer, contributor, manager, owner
+ String get defaultVisibility;// public, private, embargo
+// Off unless a superadmin allowed Private for this org; older servers never send it
+ bool get canSetPrivate; int? get memberCount; DateTime? get createdAt;
+/// Create a copy of Organization
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OrganizationCopyWith<Organization> get copyWith => _$OrganizationCopyWithImpl<Organization>(this as Organization, _$identity);
 
   /// Serializes this Organization to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of Organization
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $OrganizationCopyWith<Organization> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Organization&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.description, description) || other.description == description)&&(identical(other.contactEmail, contactEmail) || other.contactEmail == contactEmail)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.userRole, userRole) || other.userRole == userRole)&&(identical(other.defaultVisibility, defaultVisibility) || other.defaultVisibility == defaultVisibility)&&(identical(other.canSetPrivate, canSetPrivate) || other.canSetPrivate == canSetPrivate)&&(identical(other.memberCount, memberCount) || other.memberCount == memberCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,name,slug,description,contactEmail,isActive,userRole,defaultVisibility,canSetPrivate,memberCount,createdAt);
+
+@override
+String toString() {
+  return 'Organization(id: $id, name: $name, slug: $slug, description: $description, contactEmail: $contactEmail, isActive: $isActive, userRole: $userRole, defaultVisibility: $defaultVisibility, canSetPrivate: $canSetPrivate, memberCount: $memberCount, createdAt: $createdAt)';
+}
+
+
 }
 
 /// @nodoc
-abstract class $OrganizationCopyWith<$Res> {
-  factory $OrganizationCopyWith(
-    Organization value,
-    $Res Function(Organization) then,
-  ) = _$OrganizationCopyWithImpl<$Res, Organization>;
-  @useResult
-  $Res call({
-    int id,
-    String name,
-    String slug,
-    String? description,
-    String? contactEmail,
-    bool isActive,
-    String userRole,
-    String defaultVisibility,
-    int? memberCount,
-    DateTime? createdAt,
-  });
-}
+abstract mixin class $OrganizationCopyWith<$Res>  {
+  factory $OrganizationCopyWith(Organization value, $Res Function(Organization) _then) = _$OrganizationCopyWithImpl;
+@useResult
+$Res call({
+ int id, String name, String slug, String? description, String? contactEmail, bool isActive, String userRole, String defaultVisibility, bool canSetPrivate, int? memberCount, DateTime? createdAt
+});
 
+
+
+
+}
 /// @nodoc
-class _$OrganizationCopyWithImpl<$Res, $Val extends Organization>
+class _$OrganizationCopyWithImpl<$Res>
     implements $OrganizationCopyWith<$Res> {
-  _$OrganizationCopyWithImpl(this._value, this._then);
+  _$OrganizationCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final Organization _self;
+  final $Res Function(Organization) _then;
 
-  /// Create a copy of Organization
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? slug = null,
-    Object? description = freezed,
-    Object? contactEmail = freezed,
-    Object? isActive = null,
-    Object? userRole = null,
-    Object? defaultVisibility = null,
-    Object? memberCount = freezed,
-    Object? createdAt = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as int,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            slug: null == slug
-                ? _value.slug
-                : slug // ignore: cast_nullable_to_non_nullable
-                      as String,
-            description: freezed == description
-                ? _value.description
-                : description // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            contactEmail: freezed == contactEmail
-                ? _value.contactEmail
-                : contactEmail // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            isActive: null == isActive
-                ? _value.isActive
-                : isActive // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            userRole: null == userRole
-                ? _value.userRole
-                : userRole // ignore: cast_nullable_to_non_nullable
-                      as String,
-            defaultVisibility: null == defaultVisibility
-                ? _value.defaultVisibility
-                : defaultVisibility // ignore: cast_nullable_to_non_nullable
-                      as String,
-            memberCount: freezed == memberCount
-                ? _value.memberCount
-                : memberCount // ignore: cast_nullable_to_non_nullable
-                      as int?,
-            createdAt: freezed == createdAt
-                ? _value.createdAt
-                : createdAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of Organization
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? slug = null,Object? description = freezed,Object? contactEmail = freezed,Object? isActive = null,Object? userRole = null,Object? defaultVisibility = null,Object? canSetPrivate = null,Object? memberCount = freezed,Object? createdAt = freezed,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,contactEmail: freezed == contactEmail ? _self.contactEmail : contactEmail // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,userRole: null == userRole ? _self.userRole : userRole // ignore: cast_nullable_to_non_nullable
+as String,defaultVisibility: null == defaultVisibility ? _self.defaultVisibility : defaultVisibility // ignore: cast_nullable_to_non_nullable
+as String,canSetPrivate: null == canSetPrivate ? _self.canSetPrivate : canSetPrivate // ignore: cast_nullable_to_non_nullable
+as bool,memberCount: freezed == memberCount ? _self.memberCount : memberCount // ignore: cast_nullable_to_non_nullable
+as int?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$OrganizationImplCopyWith<$Res>
-    implements $OrganizationCopyWith<$Res> {
-  factory _$$OrganizationImplCopyWith(
-    _$OrganizationImpl value,
-    $Res Function(_$OrganizationImpl) then,
-  ) = __$$OrganizationImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    int id,
-    String name,
-    String slug,
-    String? description,
-    String? contactEmail,
-    bool isActive,
-    String userRole,
-    String defaultVisibility,
-    int? memberCount,
-    DateTime? createdAt,
-  });
 }
 
-/// @nodoc
-class __$$OrganizationImplCopyWithImpl<$Res>
-    extends _$OrganizationCopyWithImpl<$Res, _$OrganizationImpl>
-    implements _$$OrganizationImplCopyWith<$Res> {
-  __$$OrganizationImplCopyWithImpl(
-    _$OrganizationImpl _value,
-    $Res Function(_$OrganizationImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of Organization
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? slug = null,
-    Object? description = freezed,
-    Object? contactEmail = freezed,
-    Object? isActive = null,
-    Object? userRole = null,
-    Object? defaultVisibility = null,
-    Object? memberCount = freezed,
-    Object? createdAt = freezed,
-  }) {
-    return _then(
-      _$OrganizationImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        slug: null == slug
-            ? _value.slug
-            : slug // ignore: cast_nullable_to_non_nullable
-                  as String,
-        description: freezed == description
-            ? _value.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        contactEmail: freezed == contactEmail
-            ? _value.contactEmail
-            : contactEmail // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        isActive: null == isActive
-            ? _value.isActive
-            : isActive // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        userRole: null == userRole
-            ? _value.userRole
-            : userRole // ignore: cast_nullable_to_non_nullable
-                  as String,
-        defaultVisibility: null == defaultVisibility
-            ? _value.defaultVisibility
-            : defaultVisibility // ignore: cast_nullable_to_non_nullable
-                  as String,
-        memberCount: freezed == memberCount
-            ? _value.memberCount
-            : memberCount // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        createdAt: freezed == createdAt
-            ? _value.createdAt
-            : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [Organization].
+extension OrganizationPatterns on Organization {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Organization value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Organization() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Organization value)  $default,){
+final _that = this;
+switch (_that) {
+case _Organization():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Organization value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Organization() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String slug,  String? description,  String? contactEmail,  bool isActive,  String userRole,  String defaultVisibility,  bool canSetPrivate,  int? memberCount,  DateTime? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Organization() when $default != null:
+return $default(_that.id,_that.name,_that.slug,_that.description,_that.contactEmail,_that.isActive,_that.userRole,_that.defaultVisibility,_that.canSetPrivate,_that.memberCount,_that.createdAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String slug,  String? description,  String? contactEmail,  bool isActive,  String userRole,  String defaultVisibility,  bool canSetPrivate,  int? memberCount,  DateTime? createdAt)  $default,) {final _that = this;
+switch (_that) {
+case _Organization():
+return $default(_that.id,_that.name,_that.slug,_that.description,_that.contactEmail,_that.isActive,_that.userRole,_that.defaultVisibility,_that.canSetPrivate,_that.memberCount,_that.createdAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String slug,  String? description,  String? contactEmail,  bool isActive,  String userRole,  String defaultVisibility,  bool canSetPrivate,  int? memberCount,  DateTime? createdAt)?  $default,) {final _that = this;
+switch (_that) {
+case _Organization() when $default != null:
+return $default(_that.id,_that.name,_that.slug,_that.description,_that.contactEmail,_that.isActive,_that.userRole,_that.defaultVisibility,_that.canSetPrivate,_that.memberCount,_that.createdAt);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$OrganizationImpl implements _Organization {
-  const _$OrganizationImpl({
-    required this.id,
-    required this.name,
-    required this.slug,
-    this.description,
-    this.contactEmail,
-    this.isActive = true,
-    required this.userRole,
-    this.defaultVisibility = 'public',
-    this.memberCount,
-    this.createdAt,
-  });
 
-  factory _$OrganizationImpl.fromJson(Map<String, dynamic> json) =>
-      _$$OrganizationImplFromJson(json);
+class _Organization implements Organization {
+  const _Organization({required this.id, required this.name, required this.slug, this.description, this.contactEmail, this.isActive = true, required this.userRole, this.defaultVisibility = 'public', this.canSetPrivate = false, this.memberCount, this.createdAt});
+  factory _Organization.fromJson(Map<String, dynamic> json) => _$OrganizationFromJson(json);
 
-  @override
-  final int id;
-  @override
-  final String name;
-  @override
-  final String slug;
-  @override
-  final String? description;
-  @override
-  final String? contactEmail;
-  @override
-  @JsonKey()
-  final bool isActive;
-  @override
-  final String userRole;
-  // viewer, contributor, manager, owner
-  @override
-  final String defaultVisibility;
-  @override
-  final int? memberCount;
-  @override
-  final DateTime? createdAt;
+@override final  int id;
+@override final  String name;
+@override final  String slug;
+@override final  String? description;
+@override final  String? contactEmail;
+@override@JsonKey() final  bool isActive;
+@override final  String userRole;
+// viewer, contributor, manager, owner
+@override@JsonKey() final  String defaultVisibility;
+// public, private, embargo
+// Off unless a superadmin allowed Private for this org; older servers never send it
+@override@JsonKey() final  bool canSetPrivate;
+@override final  int? memberCount;
+@override final  DateTime? createdAt;
 
-  @override
-  String toString() {
-    return 'Organization(id: $id, name: $name, slug: $slug, description: $description, contactEmail: $contactEmail, isActive: $isActive, userRole: $userRole, defaultVisibility: $defaultVisibility, memberCount: $memberCount, createdAt: $createdAt)';
-  }
+/// Create a copy of Organization
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OrganizationCopyWith<_Organization> get copyWith => __$OrganizationCopyWithImpl<_Organization>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$OrganizationImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.slug, slug) || other.slug == slug) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.contactEmail, contactEmail) ||
-                other.contactEmail == contactEmail) &&
-            (identical(other.isActive, isActive) ||
-                other.isActive == isActive) &&
-            (identical(other.userRole, userRole) ||
-                other.userRole == userRole) &&
-            (identical(other.defaultVisibility, defaultVisibility) ||
-                other.defaultVisibility == defaultVisibility) &&
-            (identical(other.memberCount, memberCount) ||
-                other.memberCount == memberCount) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    name,
-    slug,
-    description,
-    contactEmail,
-    isActive,
-    userRole,
-    defaultVisibility,
-    memberCount,
-    createdAt,
-  );
-
-  /// Create a copy of Organization
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$OrganizationImplCopyWith<_$OrganizationImpl> get copyWith =>
-      __$$OrganizationImplCopyWithImpl<_$OrganizationImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$OrganizationImplToJson(this);
-  }
+@override
+Map<String, dynamic> toJson() {
+  return _$OrganizationToJson(this, );
 }
 
-abstract class _Organization implements Organization {
-  const factory _Organization({
-    required final int id,
-    required final String name,
-    required final String slug,
-    final String? description,
-    final String? contactEmail,
-    final bool isActive,
-    required final String userRole,
-    final String defaultVisibility,
-    final int? memberCount,
-    final DateTime? createdAt,
-  }) = _$OrganizationImpl;
-
-  factory _Organization.fromJson(Map<String, dynamic> json) =
-      _$OrganizationImpl.fromJson;
-
-  @override
-  int get id;
-  @override
-  String get name;
-  @override
-  String get slug;
-  @override
-  String? get description;
-  @override
-  String? get contactEmail;
-  @override
-  bool get isActive;
-  @override
-  String get userRole; // viewer, contributor, manager, owner
-  @override
-  String get defaultVisibility;
-  @override
-  int? get memberCount;
-  @override
-  DateTime? get createdAt;
-
-  /// Create a copy of Organization
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$OrganizationImplCopyWith<_$OrganizationImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Organization&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.description, description) || other.description == description)&&(identical(other.contactEmail, contactEmail) || other.contactEmail == contactEmail)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.userRole, userRole) || other.userRole == userRole)&&(identical(other.defaultVisibility, defaultVisibility) || other.defaultVisibility == defaultVisibility)&&(identical(other.canSetPrivate, canSetPrivate) || other.canSetPrivate == canSetPrivate)&&(identical(other.memberCount, memberCount) || other.memberCount == memberCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,name,slug,description,contactEmail,isActive,userRole,defaultVisibility,canSetPrivate,memberCount,createdAt);
+
+@override
+String toString() {
+  return 'Organization(id: $id, name: $name, slug: $slug, description: $description, contactEmail: $contactEmail, isActive: $isActive, userRole: $userRole, defaultVisibility: $defaultVisibility, canSetPrivate: $canSetPrivate, memberCount: $memberCount, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OrganizationCopyWith<$Res> implements $OrganizationCopyWith<$Res> {
+  factory _$OrganizationCopyWith(_Organization value, $Res Function(_Organization) _then) = __$OrganizationCopyWithImpl;
+@override @useResult
+$Res call({
+ int id, String name, String slug, String? description, String? contactEmail, bool isActive, String userRole, String defaultVisibility, bool canSetPrivate, int? memberCount, DateTime? createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$OrganizationCopyWithImpl<$Res>
+    implements _$OrganizationCopyWith<$Res> {
+  __$OrganizationCopyWithImpl(this._self, this._then);
+
+  final _Organization _self;
+  final $Res Function(_Organization) _then;
+
+/// Create a copy of Organization
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? slug = null,Object? description = freezed,Object? contactEmail = freezed,Object? isActive = null,Object? userRole = null,Object? defaultVisibility = null,Object? canSetPrivate = null,Object? memberCount = freezed,Object? createdAt = freezed,}) {
+  return _then(_Organization(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,contactEmail: freezed == contactEmail ? _self.contactEmail : contactEmail // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,userRole: null == userRole ? _self.userRole : userRole // ignore: cast_nullable_to_non_nullable
+as String,defaultVisibility: null == defaultVisibility ? _self.defaultVisibility : defaultVisibility // ignore: cast_nullable_to_non_nullable
+as String,canSetPrivate: null == canSetPrivate ? _self.canSetPrivate : canSetPrivate // ignore: cast_nullable_to_non_nullable
+as bool,memberCount: freezed == memberCount ? _self.memberCount : memberCount // ignore: cast_nullable_to_non_nullable
+as int?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
+}
+
+// dart format on

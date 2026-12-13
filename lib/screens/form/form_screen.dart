@@ -356,7 +356,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
         // Programmatic defaults shouldn't count as user edits, so keep the
         // saved-state baseline in sync when the form was clean before.
         final wasClean = !_isDirty;
-        setState(() => _visibility = org.defaultVisibility);
+        setState(() => _visibility = org.defaultVisibility == 'private' && !org.canSetPrivate ? 'public' : org.defaultVisibility);
         if (wasClean) _markClean();
         ProtocolService.instance.fetchAndCache(org.id).then((protocol) {
           if (mounted) {
@@ -830,6 +830,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
                               VisibilitySelector(
                                 visibility: _visibility,
                                 embargoUntil: _embargoUntil,
+                                showPrivate: ref.watch(selectedOrgProvider)?.canSetPrivate ?? false,
                                 onVisibilityChanged: (v) => setState(() {
                                   _visibility = v;
                                   _embargoUntil = v == 'embargo' ? oneYearEmbargo(DateTime.now()) : null;

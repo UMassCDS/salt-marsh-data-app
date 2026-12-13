@@ -162,12 +162,14 @@ class TimeField extends StatelessWidget {
 class VisibilitySelector extends StatelessWidget {
   final String visibility;
   final String? embargoUntil;
+  final bool showPrivate;
   final ValueChanged<String> onVisibilityChanged;
 
   const VisibilitySelector({
     super.key,
     required this.visibility,
     required this.embargoUntil,
+    required this.showPrivate,
     required this.onVisibilityChanged,
   });
 
@@ -181,10 +183,11 @@ class VisibilitySelector extends StatelessWidget {
           const Text('Visibility', style: TextStyle(fontWeight: FontWeight.w500)),
           const SizedBox(height: 8),
           SegmentedButton<String>(
-            segments: const [
-              ButtonSegment(value: 'public', label: Text('Public'), icon: Icon(Icons.public, size: 16)),
-              ButtonSegment(value: 'private', label: Text('Private'), icon: Icon(Icons.lock, size: 16)),
-              ButtonSegment(value: 'embargo', label: Text('Embargo'), icon: Icon(Icons.schedule, size: 16)),
+            segments: [
+              const ButtonSegment(value: 'public', label: Text('Public'), icon: Icon(Icons.public, size: 16)),
+              if (showPrivate || visibility == 'private')
+                const ButtonSegment(value: 'private', label: Text('Private'), icon: Icon(Icons.lock, size: 16)),
+              const ButtonSegment(value: 'embargo', label: Text('Embargo'), icon: Icon(Icons.schedule, size: 16)),
             ],
             selected: {visibility},
             onSelectionChanged: (v) => onVisibilityChanged(v.first),
